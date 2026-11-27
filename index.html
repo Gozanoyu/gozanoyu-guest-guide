@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>草津温泉 御座之湯｜外国客人接待向导</title>
+    <style>
+      :root {
+        --bg: #faf5ea;
+        --surface: #fffdf7;
+        --surface-2: #f3ecdb;
+        --ink: #22303e;
+        --ink-soft: #5a6a76;
+        --indigo: #1f3a5f;
+        --indigo-deep: #16294a;
+        --emerald: #1e7a5a;
+        --emerald-soft: #e2efe8;
+        --vermillion: #c73e1d;
+        --line: #ddd2ba;
+        --staff-bg: #101c2e;
+        --staff-surface: #1a2c44;
+        --staff-ink: #ffffff;
+        --staff-soft: #b9c9dc;
+        --staff-accent: #ffd166;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141a21;
+          --surface: #1e2833;
+          --surface-2: #27333f;
+          --ink: #f0ead9;
+          --ink-soft: #a9b6c0;
+          --indigo: #7fa8d9;
+          --indigo-deep: #a9c6e8;
+          --emerald: #4cc394;
+          --emerald-soft: #1d3329;
+          --vermillion: #ff8a6b;
+          --line: #3a4753;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP",
+          "Yu Gothic", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+      }
+      button { font-family: inherit; cursor: pointer; }
+      .wrap { max-width: 560px; margin: 0 auto; padding: 20px 18px 40px; }
+
+      /* ---------- screens ---------- */
+      .screen { display: none; }
+      .screen.active { display: block; }
+
+      /* ---------- facility header (language screen) ---------- */
+      .facility { text-align: center; padding: 26px 0 8px; }
+      .facility .onsen-mark {
+        width: 64px; height: 64px; margin: 0 auto 14px;
+        border: 2.5px solid var(--indigo); border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        color: var(--indigo);
+      }
+      .facility h1 {
+        font-family: "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", serif;
+        font-size: 30px; letter-spacing: .14em; margin: 0; color: var(--indigo-deep);
+        font-weight: 700;
+      }
+      .facility .sub { margin: 8px 0 0; color: var(--ink-soft); font-size: 15px; letter-spacing: .06em; }
+      .facility .rule { width: 56px; height: 3px; background: var(--emerald); border-radius: 2px; margin: 18px auto 4px; }
+
+      /* ---------- progress ---------- */
+      .progress { display: flex; align-items: center; gap: 6px; margin: 6px 0 22px; }
+      .progress .dot { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+      .progress .dot.done { background: var(--emerald); }
+      .progress-label { text-align: center; color: var(--ink-soft); font-size: 13px; margin: 0 0 14px; letter-spacing: .05em; }
+
+      /* ---------- step headings ---------- */
+      .step-head { margin: 4px 0 20px; }
+      .step-head h2 { font-size: 26px; margin: 0 0 6px; line-height: 1.3; }
+      .step-head p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+
+      /* ---------- big choice buttons ---------- */
+      .lang-btn {
+        display: flex; align-items: center; justify-content: space-between;
+        width: 100%; min-height: 84px; padding: 18px 22px; margin: 0 0 14px;
+        background: var(--surface); color: var(--ink);
+        border: 2px solid var(--line); border-radius: var(--radius);
+        font-size: 24px; font-weight: 700; text-align: left;
+      }
+      .lang-btn:active { border-color: var(--emerald); background: var(--emerald-soft); }
+      .lang-btn .arrow { color: var(--emerald); font-size: 26px; }
+      .lang-note { text-align: center; color: var(--ink-soft); font-size: 14px; margin-top: 10px; }
+
+      .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .choice-btn {
+        min-height: 96px; padding: 16px 10px;
+        background: var(--surface); color: var(--ink);
+        border: 2px solid var(--line); border-radius: var(--radius);
+        font-size: 24px; font-weight: 700;
+      }
+      .choice-btn.selected { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+      .choice-btn .choice-sub { display: block; font-size: 15px; font-weight: 500; color: var(--ink-soft); margin-top: 4px; }
+      .choice-btn.selected .choice-sub { color: var(--emerald); }
+
+      /* ---------- stepper rows ---------- */
+      .item-card {
+        background: var(--surface); border: 1.5px solid var(--line);
+        border-radius: var(--radius); padding: 18px; margin: 0 0 14px;
+      }
+      .item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+      .item-name { font-size: 21px; font-weight: 700; }
+      .item-name .item-desc { display: block; font-size: 14px; font-weight: 500; color: var(--ink-soft); margin-top: 2px; }
+      .item-price { font-size: 17px; color: var(--ink-soft); white-space: nowrap; }
+      .item-price strong { color: var(--ink); font-size: 19px; }
+      .stepper { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .step-btn {
+        width: 64px; height: 64px; flex: 0 0 64px;
+        border-radius: 50%; border: 2px solid var(--indigo);
+        background: transparent; color: var(--indigo);
+        font-size: 34px; line-height: 1; font-weight: 600;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .step-btn:active { background: var(--indigo); color: #fff; }
+      .step-btn:disabled { opacity: .28; }
+      .step-count { font-size: 40px; font-weight: 800; min-width: 70px; text-align: center; font-variant-numeric: tabular-nums; }
+      .step-count small { font-size: 17px; font-weight: 600; color: var(--ink-soft); }
+      .line-total { text-align: right; font-size: 16px; color: var(--ink-soft); margin-top: 12px; }
+      .line-total strong { color: var(--ink); font-size: 19px; }
+
+      /* ---------- nav buttons ---------- */
+      .nav { margin-top: 26px; display: flex; flex-direction: column; gap: 12px; }
+      .btn-primary {
+        width: 100%; min-height: 64px; padding: 14px 18px;
+        background: var(--vermillion); color: #fff; border: none;
+        border-radius: var(--radius); font-size: 21px; font-weight: 800; letter-spacing: .02em;
+      }
+      .btn-primary:disabled { opacity: .4; }
+      .btn-primary.green { background: var(--emerald); }
+      .btn-back {
+        align-self: flex-start; min-height: 48px; padding: 8px 18px 8px 10px;
+        background: transparent; color: var(--ink-soft);
+        border: 1.5px solid var(--line); border-radius: 999px;
+        font-size: 17px; font-weight: 600;
+      }
+
+      /* ---------- review ---------- */
+      .receipt {
+        background: var(--surface); border: 1.5px solid var(--line);
+        border-radius: var(--radius); padding: 8px 20px;
+      }
+      .receipt-row {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+        padding: 15px 0; border-bottom: 1px dashed var(--line);
+      }
+      .receipt-row:last-child { border-bottom: none; }
+      .receipt-row .r-name { font-size: 19px; font-weight: 600; }
+      .receipt-row .r-name small { display: block; color: var(--ink-soft); font-size: 14px; font-weight: 500; margin-top: 2px; }
+      .receipt-row .r-amt { font-size: 19px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .total-row {
+        display: flex; justify-content: space-between; align-items: baseline;
+        padding: 18px 4px 4px;
+      }
+      .total-row .t-label { font-size: 20px; font-weight: 700; }
+      .total-row .t-amt { font-size: 36px; font-weight: 800; color: var(--vermillion); font-variant-numeric: tabular-nums; }
+      .review-note { color: var(--ink-soft); font-size: 15px; text-align: center; margin: 16px 0 0; }
+
+      /* ---------- staff screen ---------- */
+      .staff-body { background: var(--staff-bg); margin: -20px -18px -40px; padding: 26px 20px 44px; min-height: 100vh; }
+      .staff-body h2 {
+        color: var(--staff-ink); font-size: 34px; margin: 6px 0 4px; text-align: center; letter-spacing: .05em;
+      }
+      .staff-body .staff-sub { color: var(--staff-soft); text-align: center; font-size: 17px; margin: 0 0 22px; }
+      .staff-receipt { background: var(--staff-surface); border-radius: var(--radius); padding: 6px 20px; }
+      .staff-row {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+        padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.16);
+      }
+      .staff-row:last-child { border-bottom: none; }
+      .staff-row .s-name { color: var(--staff-ink); font-size: 24px; font-weight: 700; }
+      .staff-row .s-name small { display: block; color: var(--staff-soft); font-size: 16px; font-weight: 500; margin-top: 2px; }
+      .staff-row .s-amt { color: var(--staff-ink); font-size: 24px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .staff-total {
+        display: flex; justify-content: space-between; align-items: baseline;
+        padding: 22px 4px 0;
+      }
+      .staff-total .t-label { color: var(--staff-ink); font-size: 28px; font-weight: 800; }
+      .staff-total .t-amt { color: var(--staff-accent); font-size: 52px; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .staff-note {
+        color: var(--staff-soft); font-size: 16px; text-align: center; margin: 20px 0 0; line-height: 1.6;
+      }
+      .btn-staff-next {
+        width: 100%; min-height: 68px; margin-top: 26px; padding: 14px;
+        background: var(--emerald); color: #fff; border: none;
+        border-radius: var(--radius); font-size: 21px; font-weight: 800;
+      }
+      .btn-staff-back {
+        display: block; margin: 16px auto 0; min-height: 48px; padding: 8px 20px;
+        background: transparent; color: var(--staff-soft);
+        border: 1.5px solid rgba(255,255,255,.3); border-radius: 999px; font-size: 16px; font-weight: 600;
+      }
+
+      /* ---------- guide ---------- */
+      .guide-list { list-style: none; margin: 0; padding: 0; counter-reset: rule; }
+      .guide-item {
+        display: flex; gap: 16px; align-items: flex-start;
+        background: var(--surface); border: 1.5px solid var(--line);
+        border-radius: var(--radius); padding: 18px; margin: 0 0 12px;
+      }
+      .guide-num {
+        flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%;
+        background: var(--indigo); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 24px; font-weight: 800;
+      }
+      @media (prefers-color-scheme: dark) { .guide-num { background: #2c4f7c; } }
+      .guide-item .g-icon { flex: 0 0 40px; color: var(--emerald); margin-top: 6px; }
+      .guide-item p { margin: 4px 0 0; font-size: 19px; font-weight: 600; line-height: 1.45; }
+      .hours-box {
+        background: var(--emerald-soft); border-radius: var(--radius);
+        padding: 18px 20px; margin: 20px 0 0; text-align: center;
+      }
+      .hours-box .h-label { font-size: 15px; color: var(--emerald); font-weight: 700; letter-spacing: .08em; }
+      .hours-box .h-time { font-size: 27px; font-weight: 800; margin-top: 4px; }
+      .hours-box .h-note { font-size: 15px; color: var(--ink-soft); margin-top: 4px; }
+
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ============ STEP 1 · LANGUAGE ============ -->
+      <section class="screen active" id="scr-lang">
+        <div class="facility">
+          <div class="onsen-mark" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <path d="M8 34c4-3 8-3 12 0s8 3 12 0 6-2.4 8-1"/>
+              <path d="M14 26c0-4 3-4 3-8M24 26c0-4 3-4 3-8M34 26c0-4 3-4 3-8"/>
+            </svg>
+          </div>
+          <h1>草津温泉 御座之湯</h1>
+          <p class="sub">Kusatsu Onsen Goza-no-Yu</p>
+          <div class="rule"></div>
+        </div>
+        <div style="margin-top:26px">
+          <button class="lang-btn" data-lang="en"><span>English</span><span class="arrow">›</span></button>
+          <button class="lang-btn" data-lang="zh" lang="zh-Hans"><span>中文（简体）</span><span class="arrow">›</span></button>
+        </div>
+        <p class="lang-note">Please choose your language ／ 请选择您的语言</p>
+      </section>
+
+      <!-- ============ STEP 2 · GUESTS ============ -->
+      <section class="screen" id="scr-guests">
+        <p class="progress-label" data-i18n="stepOf" data-step="1"></p>
+        <div class="progress"><span class="dot done"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="step-head">
+          <h2 data-i18n="guestsTitle"></h2>
+          <p data-i18n="guestsSub"></p>
+        </div>
+
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-name"><span data-i18n="adult"></span><span class="item-desc" data-i18n="adultDesc"></span></div>
+            <div class="item-price"><strong data-price="adult"></strong><span data-i18n="perPerson"></span></div>
+          </div>
+          <div class="stepper">
+            <button class="step-btn" data-step-btn="adults:-1" aria-label="minus">−</button>
+            <div class="step-count"><span id="cnt-adults">0</span> <small data-i18n="peopleUnit"></small></div>
+            <button class="step-btn" data-step-btn="adults:1" aria-label="plus">＋</button>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-name"><span data-i18n="child"></span><span class="item-desc" data-i18n="childDesc"></span></div>
+            <div class="item-price"><strong data-price="child"></strong><span data-i18n="perPerson"></span></div>
+          </div>
+          <div class="stepper">
+            <button class="step-btn" data-step-btn="children:-1" aria-label="minus">−</button>
+            <div class="step-count"><span id="cnt-children">0</span> <small data-i18n="peopleUnit"></small></div>
+            <button class="step-btn" data-step-btn="children:1" aria-label="plus">＋</button>
+          </div>
+        </div>
+
+        <div class="nav">
+          <button class="btn-primary" id="btn-guests-next" data-i18n="next"></button>
+          <button class="btn-back" data-back="lang">‹ <span data-i18n="back"></span></button>
+        </div>
+      </section>
+
+      <!-- ============ STEP 3 · PASS ============ -->
+      <section class="screen" id="scr-pass">
+        <p class="progress-label" data-i18n="stepOf" data-step="2"></p>
+        <div class="progress"><span class="dot done"></span><span class="dot done"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="step-head">
+          <h2 data-i18n="passTitle"></h2>
+          <p data-i18n="passSub"></p>
+        </div>
+
+        <div class="choice-row">
+          <button class="choice-btn" id="pass-yes"><span data-i18n="yes"></span><span class="choice-sub"><span data-i18n="adult"></span> <span data-price="passAdult"></span> / <span data-i18n="child"></span> <span data-price="passChild"></span></span></button>
+          <button class="choice-btn" id="pass-no"><span data-i18n="no"></span><span class="choice-sub" data-i18n="passNoSub"></span></button>
+        </div>
+
+        <div class="hidden" id="pass-qty-card">
+          <div class="item-card" style="margin-top:16px">
+            <div class="item-top">
+              <div class="item-name"><span data-i18n="passAdultName"></span></div>
+              <div class="item-price"><strong data-price="passAdult"></strong><span data-i18n="perPerson"></span></div>
+            </div>
+            <div class="stepper">
+              <button class="step-btn" data-step-btn="passAdults:-1" aria-label="minus">−</button>
+              <div class="step-count"><span id="cnt-passAdults">0</span> <small data-i18n="ticketUnit"></small></div>
+              <button class="step-btn" data-step-btn="passAdults:1" aria-label="plus">＋</button>
+            </div>
+          </div>
+          <div class="item-card" style="margin-top:12px">
+            <div class="item-top">
+              <div class="item-name"><span data-i18n="passChildName"></span></div>
+              <div class="item-price"><strong data-price="passChild"></strong><span data-i18n="perPerson"></span></div>
+            </div>
+            <div class="stepper">
+              <button class="step-btn" data-step-btn="passChildren:-1" aria-label="minus">−</button>
+              <div class="step-count"><span id="cnt-passChildren">0</span> <small data-i18n="ticketUnit"></small></div>
+              <button class="step-btn" data-step-btn="passChildren:1" aria-label="plus">＋</button>
+            </div>
+            <div class="line-total"><span data-i18n="subtotal"></span> <strong id="pass-line-total"></strong></div>
+          </div>
+        </div>
+
+        <div class="nav">
+          <button class="btn-primary" id="btn-pass-next" data-i18n="next" disabled></button>
+          <button class="btn-back" data-back="guests">‹ <span data-i18n="back"></span></button>
+        </div>
+      </section>
+
+      <!-- ============ STEP 4 · TOWELS ============ -->
+      <section class="screen" id="scr-towels">
+        <p class="progress-label" data-i18n="stepOf" data-step="3"></p>
+        <div class="progress"><span class="dot done"></span><span class="dot done"></span><span class="dot done"></span><span class="dot"></span></div>
+        <div class="step-head">
+          <h2 data-i18n="towelTitle"></h2>
+          <p data-i18n="towelSub"></p>
+        </div>
+
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-name"><span data-i18n="faceTowel"></span><span class="item-desc" data-i18n="towelBuyNote"></span></div>
+            <div class="item-price"><strong data-price="faceTowel"></strong><span data-i18n="perPiece"></span></div>
+          </div>
+          <div class="stepper">
+            <button class="step-btn" data-step-btn="faceTowels:-1" aria-label="minus">−</button>
+            <div class="step-count"><span id="cnt-faceTowels">0</span> <small data-i18n="pieceUnit"></small></div>
+            <button class="step-btn" data-step-btn="faceTowels:1" aria-label="plus">＋</button>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-name"><span data-i18n="bathTowel"></span><span class="item-desc" data-i18n="towelBuyNote"></span></div>
+            <div class="item-price"><strong data-price="bathTowel"></strong><span data-i18n="perPiece"></span></div>
+          </div>
+          <div class="stepper">
+            <button class="step-btn" data-step-btn="bathTowels:-1" aria-label="minus">−</button>
+            <div class="step-count"><span id="cnt-bathTowels">0</span> <small data-i18n="pieceUnit"></small></div>
+            <button class="step-btn" data-step-btn="bathTowels:1" aria-label="plus">＋</button>
+          </div>
+        </div>
+
+        <div class="nav">
+          <button class="btn-primary" id="btn-towels-next" data-i18n="reviewBtn"></button>
+          <button class="btn-back" data-back="pass">‹ <span data-i18n="back"></span></button>
+        </div>
+      </section>
+
+      <!-- ============ STEP 5 · REVIEW ============ -->
+      <section class="screen" id="scr-review">
+        <p class="progress-label" data-i18n="stepOf" data-step="4"></p>
+        <div class="progress"><span class="dot done"></span><span class="dot done"></span><span class="dot done"></span><span class="dot done"></span></div>
+        <div class="step-head">
+          <h2 data-i18n="reviewTitle"></h2>
+          <p data-i18n="reviewSub"></p>
+        </div>
+        <div class="receipt" id="review-receipt"></div>
+        <div class="total-row">
+          <span class="t-label" data-i18n="total"></span>
+          <span class="t-amt" id="review-total"></span>
+        </div>
+        <p class="review-note" data-i18n="reviewNote"></p>
+        <div class="nav">
+          <button class="btn-primary" id="btn-show-staff" data-i18n="showStaff"></button>
+          <button class="btn-back" data-back="towels">‹ <span data-i18n="back"></span></button>
+        </div>
+      </section>
+
+      <!-- ============ STEP 6 · STAFF SCREEN (Japanese) ============ -->
+      <section class="screen" id="scr-staff">
+        <div class="staff-body">
+          <h2>お客様のご注文</h2>
+          <p class="staff-sub">草津温泉 御座之湯</p>
+          <div class="staff-receipt" id="staff-receipt"></div>
+          <div class="staff-total">
+            <span class="t-label">合計</span>
+            <span class="t-amt" id="staff-total"></span>
+          </div>
+          <p class="staff-note">この画面の内容をレジに入力してください。<br />お会計が終わりましたら、下のボタンを押して館内案内をお客様にお見せください。</p>
+          <button class="btn-staff-next" id="btn-to-guide">お会計後：館内案内を表示</button>
+          <button class="btn-staff-back" data-back="review">‹ お客様の確認画面に戻る</button>
+        </div>
+      </section>
+
+      <!-- ============ STEP 7 · GUIDE ============ -->
+      <section class="screen" id="scr-guide">
+        <div class="step-head">
+          <h2 data-i18n="guideTitle"></h2>
+          <p data-i18n="guideSub"></p>
+        </div>
+        <ol class="guide-list" id="guide-list"></ol>
+        <div class="hours-box">
+          <div class="h-label" data-i18n="hoursLabel"></div>
+          <div class="h-time" id="hours-time"></div>
+          <div class="h-note" id="hours-note"></div>
+        </div>
+        <div class="nav">
+          <button class="btn-primary green" id="btn-finish" data-i18n="finish"></button>
+        </div>
+      </section>
+
+    </main>
+
+    <script>
+      /* ================================================================
+         CONFIG — 価格・時間の設定はここだけを編集してください
+         ----------------------------------------------------------------
+         ・入浴料：大人 ¥900 / 小人 ¥450（実際の価格、2026-11-27 確認）
+         ・三湯巡り手形：大人 ¥2,100 / 小人 ¥1,050（実際の価格、2026-11-27 確認）
+         ・フェイスタオル ¥380 / バスタオル ¥1,700 は店舗の実際の販売価格
+         ・closingTime / lastAdmission は仮の時刻です（要確認）
+         ================================================================ */
+      var CONFIG = {
+        prices: {
+          adult:      900,  // 大人 入浴料
+          child:      450,  // 小人 入浴料
+          passAdult: 2100,  // 三湯巡り手形（大人）
+          passChild: 1050,  // 三湯巡り手形（小人）
+          faceTowel:  380,  // フェイスタオル（実際の価格）
+          bathTowel: 1700   // バスタオル（実際の価格）
+        },
+        closingTime:   "21:00",  // 閉館時刻（仮）
+        lastAdmission: "20:30"   // 最終受付（仮）
+      };
+
+      /* ---------------- i18n ---------------- */
+      var STR = {
+        en: {
+          stepOf: function (n) { return "Step " + n + " of 4"; },
+          next: "Next ›", back: "Back", subtotal: "Subtotal:",
+          perPerson: " / person", perPiece: " / towel",
+          peopleUnit: "", ticketUnit: "", pieceUnit: "",
+          guestsTitle: "How many guests?",
+          guestsSub: "Please select the number of adults and children.",
+          adult: "Adults", adultDesc: "Ages 13 and up",
+          child: "Children", childDesc: "Ages 4–12",
+          passTitle: "San-yu Meguri Tegata",
+          passSub: "The \u4e09\u6e6f\u5de1\u308a\u624b\u5f62 (San-yu Meguri Tegata) is a three-bath pass for Kusatsu. Would you like one?",
+          passNoSub: "Admission only",
+          passAdultName: "Three-Bath Pass — Adults",
+          passChildName: "Three-Bath Pass — Children",
+          yes: "Yes", no: "No",
+          towelTitle: "Towels",
+          towelSub: "Towels are not provided. You can buy them here, or bring your own.",
+          towelBuyNote: "For purchase — yours to keep",
+          faceTowel: "Face towel", bathTowel: "Bath towel",
+          reviewBtn: "Review order ›",
+          reviewTitle: "Your order",
+          reviewSub: "Please check your order.",
+          reviewNote: "Payment is at the register. Please show the next screen to our staff.",
+          total: "Total",
+          showStaff: "Show to staff ／ 给店员看",
+          itemAdult: "Admission — Adult", itemChild: "Admission — Child",
+          itemPassAdult: "Three-Bath Pass — Adult", itemPassChild: "Three-Bath Pass — Child", itemFace: "Face towel", itemBath: "Bath towel",
+          qtySuffix: function (n) { return "× " + n; },
+          guideTitle: "Before you bathe",
+          guideSub: "A few simple rules so everyone can enjoy the hot spring.",
+          guide: [
+            "Put your shoes in the shoe locker.",
+            "In the changing room, keep your clothes and valuables in a locker.",
+            "Wash your body before getting into the bath.",
+            "Do not put towels into the bath water.",
+            "Do not swim or splash. Please bathe quietly.",
+            "The water is hot — enter slowly, and drink water to stay hydrated."
+          ],
+          hoursLabel: "CLOSING TIME",
+          hoursTime: function () { return "Open until " + CONFIG.closingTime; },
+          hoursNote: function () { return "Last admission " + CONFIG.lastAdmission + ". Please come out of the bath before closing."; },
+          finish: "Finish"
+        },
+        zh: {
+          stepOf: function (n) { return "第 " + n + " 步，共 4 步"; },
+          next: "下一步 ›", back: "返回", subtotal: "小计：",
+          perPerson: " / 人", perPiece: " / 条",
+          peopleUnit: "人", ticketUnit: "张", pieceUnit: "条",
+          guestsTitle: "请问一共几位？",
+          guestsSub: "请选择成人和儿童的人数。",
+          adult: "成人", adultDesc: "13岁及以上",
+          child: "儿童", childDesc: "4–12岁",
+          passTitle: "三湯巡り手形",
+          passSub: "「三湯巡り手形」是可以在草津巡游三家浴场的通票。您需要购买吗？",
+          passNoSub: "仅入浴",
+          passAdultName: "三湯巡り手形 — 成人",
+          passChildName: "三湯巡り手形 — 儿童",
+          yes: "需要", no: "不需要",
+          towelTitle: "毛巾",
+          towelSub: "馆内不提供毛巾。您可以在此购买，也可以自带。",
+          towelBuyNote: "购买品，可带走",
+          faceTowel: "面巾", bathTowel: "浴巾",
+          reviewBtn: "确认订单 ›",
+          reviewTitle: "您的订单",
+          reviewSub: "请确认以下内容。",
+          reviewNote: "请在收银台付款。请将下一页出示给店员。",
+          total: "合计",
+          showStaff: "给店员看 ／ Show to staff",
+          itemAdult: "入浴费 — 成人", itemChild: "入浴费 — 儿童",
+          itemPassAdult: "三湯巡り手形 — 成人", itemPassChild: "三湯巡り手形 — 儿童", itemFace: "面巾", itemBath: "浴巾",
+          qtySuffix: function (n) { return "× " + n + " "; },
+          guideTitle: "入浴前须知",
+          guideSub: "为了大家都能愉快入浴，请遵守以下规则。",
+          guide: [
+            "请把鞋放进鞋柜。",
+            "在更衣室里，请把衣服和贵重物品放入储物柜。",
+            "进入浴池前，请先洗净身体。",
+            "请勿将毛巾放入浴池中。",
+            "请勿游泳或嬉水，请安静入浴。",
+            "池水较烫，请慢慢进入，并注意补充水分。"
+          ],
+          hoursLabel: "闭馆时间",
+          hoursTime: function () { return "营业至 " + CONFIG.closingTime; },
+          hoursNote: function () { return "最后入场时间为 " + CONFIG.lastAdmission + "，请在闭馆前出浴。"; },
+          finish: "完成"
+        }
+      };
+
+      /* Staff-screen item names (Japanese, fixed) */
+      var STAFF_ITEMS = {
+        adult:     { name: "入浴料（大人）", unit: "名" },
+        child:     { name: "入浴料（小人）", unit: "名" },
+        passAdult: { name: "三湯巡り手形（大人）", unit: "枚" },
+        passChild: { name: "三湯巡り手形（小人）", unit: "枚" },
+        faceTowel: { name: "フェイスタオル", unit: "枚" },
+        bathTowel: { name: "バスタオル",     unit: "枚" }
+      };
+
+      /* Guide icons (simple inline SVG, decorative) */
+      var GUIDE_ICONS = [
+        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 34 L43 34 L43 29 C36 29 28 26 22 20 L17 15 L11 21 C8 24 6 27 5 29 Z"/><path d="M5 40 L43 40"/></svg>',
+        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="10" y="6" width="28" height="36" rx="3"/><circle cx="24" cy="22" r="4"/><path d="M24 26 L24 33"/></svg>',
+        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 6 L14 16"/><path d="M8 20 C12 16 16 20 20 16 C24 20 28 16 32 20 C36 16 40 20 40 20"/><path d="M10 30 L14 42 M20 30 L22 42 M30 30 L30 42 M38 30 L34 42"/></svg>',
+        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="10" y="10" width="28" height="20" rx="3"/><path d="M6 40 C12 36 18 40 24 40 C30 40 36 36 42 40"/><path d="M17 17 L31 27 M31 17 L17 27" stroke-width="2.5"/></svg>',
+        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 28 L9 20 L21 12 L21 36 L9 28 Z"/><path d="M29 19 L39 29 M39 19 L29 29"/></svg>',
+        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 L30 6 L30 14 C34 17 36 21 36 26 A12 12 0 1 1 12 26 C12 21 14 17 18 14 Z"/><path d="M20 30 C22 28 24 30 26 28"/></svg>'
+      ];
+
+      /* ---------------- state ---------------- */
+      var state;
+      function freshState() {
+        return {
+          lang: "en",
+          adults: 2, children: 0,
+          passWanted: null, passAdults: 0, passChildren: 0,
+          faceTowels: 0, bathTowels: 0
+        };
+      }
+      state = freshState();
+
+      var LIMITS = { adults: [0, 20], children: [0, 20], faceTowels: [0, 20], bathTowels: [0, 20] };
+      function totalGuests() { return state.adults + state.children; }
+      function yen(n) { return "¥" + n.toLocaleString("ja-JP"); }
+      function t() { return STR[state.lang]; }
+
+      function orderLines() {
+        var P = CONFIG.prices, lines = [];
+        if (state.adults > 0)     lines.push({ key: "adult",     qty: state.adults,     unit: P.adult });
+        if (state.children > 0)   lines.push({ key: "child",     qty: state.children,   unit: P.child });
+        if (state.passWanted && state.passAdults > 0) lines.push({ key: "passAdult", qty: state.passAdults, unit: P.passAdult });
+        if (state.passWanted && state.passChildren > 0) lines.push({ key: "passChild", qty: state.passChildren, unit: P.passChild });
+        if (state.faceTowels > 0) lines.push({ key: "faceTowel", qty: state.faceTowels, unit: P.faceTowel });
+        if (state.bathTowels > 0) lines.push({ key: "bathTowel", qty: state.bathTowels, unit: P.bathTowel });
+        return lines;
+      }
+      function grandTotal() {
+        return orderLines().reduce(function (s, l) { return s + l.qty * l.unit; }, 0);
+      }
+
+      /* ---------------- rendering ---------------- */
+      var screens = ["lang", "guests", "pass", "towels", "review", "staff", "guide"];
+      function show(name) {
+        screens.forEach(function (s) {
+          document.getElementById("scr-" + s).classList.toggle("active", s === name);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      function applyI18n() {
+        var dict = t();
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          var val = dict[key];
+          if (typeof val === "function") val = val(parseInt(el.getAttribute("data-step") || "0", 10));
+          if (typeof val === "string") el.textContent = val;
+        });
+        document.querySelectorAll("[data-price]").forEach(function (el) {
+          el.textContent = yen(CONFIG.prices[el.getAttribute("data-price")]);
+        });
+        document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+      }
+
+      function syncCounts() {
+        ["adults", "children", "passAdults", "passChildren", "faceTowels", "bathTowels"].forEach(function (k) {
+          var el = document.getElementById("cnt-" + k);
+          if (el) el.textContent = state[k];
+        });
+        document.querySelectorAll("[data-step-btn]").forEach(function (btn) {
+          var parts = btn.getAttribute("data-step-btn").split(":");
+          var key = parts[0], delta = parseInt(parts[1], 10);
+          var min, max;
+          if (key === "passAdults") { min = 0; max = state.adults; }
+          else if (key === "passChildren") { min = 0; max = state.children; }
+          else { min = LIMITS[key][0]; max = LIMITS[key][1]; }
+          btn.disabled = (state[key] + delta < min) || (state[key] + delta > max);
+        });
+        document.getElementById("btn-guests-next").disabled = totalGuests() < 1;
+        document.getElementById("pass-line-total").textContent = yen(state.passAdults * CONFIG.prices.passAdult + state.passChildren * CONFIG.prices.passChild);
+        if (state.passWanted === true) document.getElementById("btn-pass-next").disabled = (state.passAdults + state.passChildren) < 1;
+      }
+
+      function renderReview() {
+        var dict = t();
+        var names = { adult: dict.itemAdult, child: dict.itemChild, passAdult: dict.itemPassAdult, passChild: dict.itemPassChild, faceTowel: dict.itemFace, bathTowel: dict.itemBath };
+        var html = "";
+        orderLines().forEach(function (l) {
+          var unitWord = (l.key === "faceTowel" || l.key === "bathTowel") ? dict.perPiece : dict.perPerson;
+          html += '<div class="receipt-row"><div class="r-name">' + names[l.key] +
+                  "<small>" + yen(l.unit) + unitWord + " " + dict.qtySuffix(l.qty).trim() + "</small></div>" +
+                  '<div class="r-amt">' + yen(l.qty * l.unit) + "</div></div>";
+        });
+        document.getElementById("review-receipt").innerHTML = html;
+        document.getElementById("review-total").textContent = yen(grandTotal());
+      }
+
+      function renderStaff() {
+        var html = "";
+        orderLines().forEach(function (l) {
+          var it = STAFF_ITEMS[l.key];
+          html += '<div class="staff-row"><div class="s-name">' + it.name +
+                  "<small>" + yen(l.unit) + " × " + l.qty + it.unit + "</small></div>" +
+                  '<div class="s-amt">' + yen(l.qty * l.unit) + "</div></div>";
+        });
+        document.getElementById("staff-receipt").innerHTML = html;
+        document.getElementById("staff-total").textContent = yen(grandTotal());
+      }
+
+      function renderGuide() {
+        var dict = t();
+        var html = "";
+        dict.guide.forEach(function (text, i) {
+          html += '<li class="guide-item"><div class="guide-num">' + (i + 1) + '</div>' +
+                  '<div class="g-icon" aria-hidden="true">' + GUIDE_ICONS[i] + '</div>' +
+                  "<p>" + text + "</p></li>";
+        });
+        document.getElementById("guide-list").innerHTML = html;
+        document.getElementById("hours-time").textContent = dict.hoursTime();
+        document.getElementById("hours-note").textContent = dict.hoursNote();
+      }
+
+      function syncAll() { applyI18n(); syncCounts(); }
+
+      /* ---------------- events ---------------- */
+      document.querySelectorAll("[data-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.lang = btn.getAttribute("data-lang");
+          syncAll();
+          show("guests");
+        });
+      });
+
+      document.querySelectorAll("[data-step-btn]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var parts = btn.getAttribute("data-step-btn").split(":");
+          var key = parts[0], delta = parseInt(parts[1], 10);
+          state[key] += delta;
+          if (key === "adults" && state.passAdults > state.adults) state.passAdults = state.adults;
+          if (key === "children" && state.passChildren > state.children) state.passChildren = state.children;
+          syncCounts();
+        });
+      });
+
+      document.querySelectorAll("[data-back]").forEach(function (btn) {
+        btn.addEventListener("click", function () { show(btn.getAttribute("data-back")); });
+      });
+
+      document.getElementById("btn-guests-next").addEventListener("click", function () {
+        if (totalGuests() < 1) return;
+        show("pass");
+      });
+
+      var passYes = document.getElementById("pass-yes");
+      var passNo = document.getElementById("pass-no");
+      function setPass(wanted) {
+        state.passWanted = wanted;
+        if (wanted && state.passAdults + state.passChildren < 1) { state.passAdults = state.adults; state.passChildren = state.children; }
+        if (state.passAdults > state.adults) state.passAdults = state.adults;
+        if (state.passChildren > state.children) state.passChildren = state.children;
+        passYes.classList.toggle("selected", wanted === true);
+        passNo.classList.toggle("selected", wanted === false);
+        document.getElementById("pass-qty-card").classList.toggle("hidden", !wanted);
+        document.getElementById("btn-pass-next").disabled = wanted === null;
+        syncCounts();
+      }
+      passYes.addEventListener("click", function () { setPass(true); });
+      passNo.addEventListener("click", function () { setPass(false); });
+      document.getElementById("btn-pass-next").addEventListener("click", function () {
+        if (state.passWanted === null) return;
+        show("towels");
+      });
+
+      document.getElementById("btn-towels-next").addEventListener("click", function () {
+        renderReview();
+        show("review");
+      });
+
+      document.getElementById("btn-show-staff").addEventListener("click", function () {
+        renderStaff();
+        show("staff");
+      });
+
+      document.getElementById("btn-to-guide").addEventListener("click", function () {
+        renderGuide();
+        show("guide");
+      });
+
+      document.getElementById("btn-finish").addEventListener("click", function () {
+        state = freshState();
+        passYes.classList.remove("selected");
+        passNo.classList.remove("selected");
+        document.getElementById("pass-qty-card").classList.add("hidden");
+        document.getElementById("btn-pass-next").disabled = true;
+        syncAll();
+        show("lang");
+      });
+
+      syncAll();
+    </script>
+  </body>
+</html>
