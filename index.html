@@ -441,7 +441,8 @@
          ・入浴料：大人 ¥900 / 小人 ¥450（実際の価格、2026-11-27 確認）
          ・三湯巡り手形：大人 ¥2,100 / 小人 ¥1,050（実際の価格、2026-11-27 確認）
          ・フェイスタオル ¥380 / バスタオル ¥1,700 は店舗の実際の販売価格
-         ・closingTime / lastAdmission は仮の時刻です（要確認）
+         ・closingTime 21:00 / lastAdmission 20:30 / bathUntil 20:45 は実際の時刻（2026-11-28 確認）
+         ・三湯巡り手形を買った人は入浴料不要（手形が入浴料を含む）
          ================================================================ */
       var CONFIG = {
         prices: {
@@ -452,8 +453,9 @@
           faceTowel:  380,  // フェイスタオル（実際の価格）
           bathTowel: 1700   // バスタオル（実際の価格）
         },
-        closingTime:   "21:00",  // 閉館時刻（仮）
-        lastAdmission: "20:30"   // 最終受付（仮）
+        closingTime:   "21:00",  // 閉館時刻（実際の時刻、2026-11-28 確認）
+        lastAdmission: "20:30",  // 最終受付（実際の時刻）
+        bathUntil:     "20:45"   // 入浴は20:45まで、最後の15分は着替え時間
       };
 
       /* ---------------- i18n ---------------- */
@@ -468,7 +470,7 @@
           adult: "Adults", adultDesc: "Ages 13 and up",
           child: "Children", childDesc: "Ages 4–12",
           passTitle: "San-yu Meguri Tegata",
-          passSub: "The \u4e09\u6e6f\u5de1\u308a\u624b\u5f62 (San-yu Meguri Tegata) is a three-bath pass for Kusatsu. Would you like one?",
+          passSub: "The \u4e09\u6e6f\u5de1\u308a\u624b\u5f62 (San-yu Meguri Tegata) is a three-bath pass for Kusatsu. It includes admission, so pass holders do not pay the admission fee. Would you like one?",
           passNoSub: "Admission only",
           passAdultName: "Three-Bath Pass — Adults",
           passChildName: "Three-Bath Pass — Children",
@@ -498,7 +500,7 @@
           ],
           hoursLabel: "CLOSING TIME",
           hoursTime: function () { return "Open until " + CONFIG.closingTime; },
-          hoursNote: function () { return "Last admission " + CONFIG.lastAdmission + ". Please come out of the bath before closing."; },
+          hoursNote: function () { return "Last admission " + CONFIG.lastAdmission + ". Bathing is until " + CONFIG.bathUntil + " — please come out of the bath by then; the last 15 minutes are for getting changed."; },
           finish: "Finish"
         },
         zh: {
@@ -511,7 +513,7 @@
           adult: "成人", adultDesc: "13岁及以上",
           child: "儿童", childDesc: "4–12岁",
           passTitle: "三湯巡り手形",
-          passSub: "「三湯巡り手形」是可以在草津巡游三家浴场的通票。您需要购买吗？",
+          passSub: "「三湯巡り手形」是可以在草津巡游三家浴场的通票，价格已包含入浴费，买手形的人不用再付入浴费。您需要购买吗？",
           passNoSub: "仅入浴",
           passAdultName: "三湯巡り手形 — 成人",
           passChildName: "三湯巡り手形 — 儿童",
@@ -541,7 +543,7 @@
           ],
           hoursLabel: "闭馆时间",
           hoursTime: function () { return "营业至 " + CONFIG.closingTime; },
-          hoursNote: function () { return "最后入场时间为 " + CONFIG.lastAdmission + "，请在闭馆前出浴。"; },
+          hoursNote: function () { return "最后入场时间为 " + CONFIG.lastAdmission + "，入浴到 " + CONFIG.bathUntil + " 为止，请在 " + CONFIG.bathUntil + " 前出浴，最后15分钟是换衣服的时间。"; },
           finish: "完成"
         }
       };
@@ -585,8 +587,10 @@
 
       function orderLines() {
         var P = CONFIG.prices, lines = [];
-        if (state.adults > 0)     lines.push({ key: "adult",     qty: state.adults,     unit: P.adult });
-        if (state.children > 0)   lines.push({ key: "child",     qty: state.children,   unit: P.child });
+        var admAdults = state.passWanted ? Math.max(0, state.adults - state.passAdults) : state.adults;
+        var admChildren = state.passWanted ? Math.max(0, state.children - state.passChildren) : state.children;
+        if (admAdults > 0)   lines.push({ key: "adult", qty: admAdults,   unit: P.adult });
+        if (admChildren > 0) lines.push({ key: "child", qty: admChildren, unit: P.child });
         if (state.passWanted && state.passAdults > 0) lines.push({ key: "passAdult", qty: state.passAdults, unit: P.passAdult });
         if (state.passWanted && state.passChildren > 0) lines.push({ key: "passChild", qty: state.passChildren, unit: P.passChild });
         if (state.faceTowels > 0) lines.push({ key: "faceTowel", qty: state.faceTowels, unit: P.faceTowel });
