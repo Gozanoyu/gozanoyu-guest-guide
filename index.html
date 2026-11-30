@@ -179,7 +179,9 @@
       .review-note { color: var(--ink-soft); font-size: 15px; text-align: center; margin: 16px 0 0; }
 
       /* ---------- staff screen ---------- */
-      .staff-body { background: var(--staff-bg); margin: -20px -18px -40px; padding: 26px 20px 44px; min-height: 100vh; }
+      .staff-guest-hint { background: var(--staff-bg); margin: -20px -18px 0; padding: 22px 20px 8px; text-align: center; }
+      .staff-guest-hint p { margin: 0; color: var(--staff-accent); font-size: 22px; font-weight: 800; line-height: 1.5; letter-spacing: .02em; }
+      .staff-body { background: var(--staff-bg); margin: 0 -18px -40px; padding: 26px 20px 44px; min-height: calc(100vh - 60px); transform: rotate(180deg); }
       .staff-body h2 {
         color: var(--staff-ink); font-size: 34px; margin: 6px 0 4px; text-align: center; letter-spacing: .05em;
       }
@@ -312,7 +314,7 @@
         </div>
 
         <div class="choice-row">
-          <button class="choice-btn" id="pass-yes"><span data-i18n="yes"></span><span class="choice-sub"><span class="choice-line"><span data-i18n="adult"></span> <span data-price="passAdult"></span></span><span class="choice-line"><span data-i18n="child"></span> <span data-price="passChild"></span></span></span></button>
+          <button class="choice-btn" id="pass-yes"><span data-i18n="yes"></span><span class="choice-sub"><span class="choice-line"><span data-i18n="adult"></span> <span data-price="passAdult"></span></span><span class="choice-line" id="pass-child-price-line"><span data-i18n="child"></span> <span data-price="passChild"></span></span></span></button>
           <button class="choice-btn" id="pass-no"><span data-i18n="no"></span><span class="choice-sub" data-i18n="passNoSub"></span></button>
         </div>
 
@@ -328,7 +330,7 @@
               <button class="step-btn" data-step-btn="passAdults:1" aria-label="plus">＋</button>
             </div>
           </div>
-          <div class="item-card" style="margin-top:12px">
+          <div class="item-card" id="pass-child-card" style="margin-top:12px">
             <div class="item-top">
               <div class="item-name"><span data-i18n="passChildName"></span></div>
               <div class="item-price"><strong data-price="passChild"></strong><span data-i18n="perPerson"></span></div>
@@ -338,8 +340,8 @@
               <div class="step-count"><span id="cnt-passChildren">0</span> <small data-i18n="ticketUnit"></small></div>
               <button class="step-btn" data-step-btn="passChildren:1" aria-label="plus">＋</button>
             </div>
-            <div class="line-total"><span data-i18n="subtotal"></span> <strong id="pass-line-total"></strong></div>
           </div>
+          <div class="line-total"><span data-i18n="subtotal"></span> <strong id="pass-line-total"></strong></div>
         </div>
 
         <div class="nav">
@@ -409,6 +411,7 @@
 
       <!-- ============ STEP 6 · STAFF SCREEN (Japanese) ============ -->
       <section class="screen" id="scr-staff">
+        <div class="staff-guest-hint"><p data-i18n="staffHint"></p></div>
         <div class="staff-body">
           <h2>お客様のご注文</h2>
           <p class="staff-sub">草津温泉 御座之湯</p>
@@ -495,6 +498,7 @@
           reviewNote: "Please show the next screen to staff, and pay at the register.",
           total: "Total",
           showStaff: "Show to staff ／ 给店员看",
+          staffHint: "Please hold your phone facing our staff and show them this screen.",
           itemAdult: "Admission — Adult", itemChild: "Admission — Child",
           itemPassAdult: "Three-Bath Pass — Adult", itemPassChild: "Three-Bath Pass — Child", itemFace: "Face towel", itemBath: "Bath towel",
           qtySuffix: function (n) { return "× " + n; },
@@ -541,6 +545,7 @@
           reviewNote: "请把下一页出示给店员，并在收银台付款。",
           total: "合计",
           showStaff: "给店员看 ／ Show to staff",
+          staffHint: "请把手机朝向工作人员，出示这个画面。",
           itemAdult: "入浴费 — 成人", itemChild: "入浴费 — 儿童",
           itemPassAdult: "三汤巡游手形 — 成人", itemPassChild: "三汤巡游手形 — 儿童", itemFace: "面巾", itemBath: "浴巾",
           qtySuffix: function (n) { return "× " + n + " "; },
@@ -587,6 +592,7 @@
           reviewNote: "請把下一頁出示給店員，並到櫃檯付款。",
           total: "合計",
           showStaff: "給店員看 ／ Show to staff",
+          staffHint: "請把手機朝向工作人員，出示這個畫面。",
           itemAdult: "入浴費 — 成人", itemChild: "入浴費 — 兒童",
           itemPassAdult: "三湯巡遊手形 — 成人", itemPassChild: "三湯巡遊手形 — 兒童", itemFace: "面巾", itemBath: "浴巾",
           qtySuffix: function (n) { return "× " + n + " "; },
@@ -633,6 +639,7 @@
           reviewNote: "다음 화면을 직원에게 보여 주시고, 계산대에서 결제해 주세요.",
           total: "합계",
           showStaff: "직원에게 보여주기 ／ Show to staff",
+          staffHint: "이 화면이 직원을 향하게 하여 보여 주세요.",
           itemAdult: "입욕료 — 성인", itemChild: "입욕료 — 어린이",
           itemPassAdult: "산유 메구리 테가타 — 성인", itemPassChild: "산유 메구리 테가타 — 어린이", itemFace: "페이스 타월", itemBath: "바스타월",
           qtySuffix: function (n) { return "× " + n + " "; },
@@ -747,6 +754,9 @@
           btn.disabled = (state[key] + delta < min) || (state[key] + delta > max);
         });
         document.getElementById("btn-guests-next").disabled = totalGuests() < 1;
+        var hasChild = state.children > 0;
+        document.getElementById("pass-child-card").style.display = hasChild ? "" : "none";
+        document.getElementById("pass-child-price-line").style.display = hasChild ? "" : "none";
         document.getElementById("pass-line-total").textContent = yen(state.passAdults * CONFIG.prices.passAdult + state.passChildren * CONFIG.prices.passChild);
         if (state.passWanted === true) document.getElementById("btn-pass-next").disabled = (state.passAdults + state.passChildren) < 1;
       }
