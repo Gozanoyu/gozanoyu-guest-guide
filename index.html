@@ -433,7 +433,7 @@
           <p data-i18n="guideSub"></p>
         </div>
         <ol class="guide-list" id="guide-list"></ol>
-        <div class="info-box"><p data-i18n="guideLounge"></p></div>
+        
         <div class="hours-box">
           <div class="h-label" data-i18n="hoursLabel"></div>
           <div class="h-time" id="hours-time"></div>
@@ -504,15 +504,16 @@
           qtySuffix: function (n) { return "× " + n; },
           guideTitle: "Before you bathe",
           guideSub: "Simple rules for a pleasant bath for everyone.",
-          guideLounge: "After your bath, you can rest in the lounge (large hall) on the 2nd floor.",
           guide: [
+            "At the entrance, the <span style='color:#2f6fd0;font-weight:800'>blue curtain</span> is the men's bath, and the <span style='color:#d23b3b;font-weight:800'>red curtain</span> is the women's bath.",
             "Put your clothes on the shelves in the changing room. Valuables such as your phone and wallet go in a locker with a key.",
             "Large bags: please use the coin lockers (\u00a5100) in the luggage room, to the right of the front desk.",
             "Wash your body before entering the bath.",
             "Keep towels out of the bath water.",
             "No swimming or splashing. Please bathe quietly.",
             "The water is very hot. Enter slowly, and remember to drink water.",
-            "No smoking anywhere in the building."
+            "No smoking anywhere in the building.",
+            "After your bath, you can rest in the lounge (large hall) on the 2nd floor (open 9:00–20:00)."
           ],
           hoursLabel: "CLOSING TIME",
           hoursTime: function () { return "Open until " + CONFIG.closingTime; },
@@ -551,15 +552,16 @@
           qtySuffix: function (n) { return "× " + n + " "; },
           guideTitle: "入浴前须知",
           guideSub: "几条简单的规则，请大家共同遵守。",
-          guideLounge: "泡完汤后，可以到二楼的大广间休息室休息。",
           guide: [
+            "入口处：<span style='color:#2f6fd0;font-weight:800'>蓝色门帘</span>是男汤，<span style='color:#d23b3b;font-weight:800'>红色门帘</span>是女汤。",
             "衣服请放在脱衣室的架子上；手机、钱包等贵重物品请放进带钥匙的储物柜里。",
             "大件行李请使用前台右侧行李室的付费储物柜（100日元）。",
             "下池前，请先洗净身体。",
             "毛巾不要放进池水里。",
             "不要游泳、嬉水，请安静泡汤。",
             "池水很烫，请慢慢下池，注意喝水。",
-            "全馆禁烟。"
+            "全馆禁烟。",
+            "泡完汤后，可以到二楼的大广间休息室休息（使用时间 9:00–20:00）。"
           ],
           hoursLabel: "闭馆时间",
           hoursTime: function () { return "营业至 " + CONFIG.closingTime; },
@@ -598,15 +600,16 @@
           qtySuffix: function (n) { return "× " + n + " "; },
           guideTitle: "入浴前須知",
           guideSub: "幾條簡單的規則，請大家共同遵守。",
-          guideLounge: "泡完湯後，可以到二樓的大廣間休息室休息。",
           guide: [
+            "入口處：<span style='color:#2f6fd0;font-weight:800'>藍色門簾</span>是男湯，<span style='color:#d23b3b;font-weight:800'>紅色門簾</span>是女湯。",
             "衣服請放在脫衣室的架子上；手機、錢包等貴重物品請放進帶鑰匙的儲物櫃裡。",
             "大件行李請使用前台右側行李室的付費儲物櫃（100日元）。",
             "下池前，請先洗淨身體。",
             "毛巾不要放進池水裡。",
             "不要游泳、嬉水，請安靜泡湯。",
             "池水很燙，請慢慢下池，注意喝水。",
-            "全館禁煙。"
+            "全館禁煙。",
+            "泡完湯後，可以到二樓的大廣間休息室休息（使用時間 9:00–20:00）。"
           ],
           hoursLabel: "閉館時間",
           hoursTime: function () { return "營業至 " + CONFIG.closingTime; },
@@ -645,15 +648,16 @@
           qtySuffix: function (n) { return "× " + n + " "; },
           guideTitle: "입욕 전 안내",
           guideSub: "모두가 기분 좋게 이용할 수 있도록 규칙을 지켜 주세요.",
-          guideLounge: "입욕 후에는 2층 대광장 휴게실에서 쉬실 수 있습니다.",
           guide: [
+            "입구에서 <span style='color:#2f6fd0;font-weight:800'>파란색 커튼</span>은 남성탕, <span style='color:#d23b3b;font-weight:800'>빨간색 커튼</span>은 여성탕입니다.",
             "옷은 탈의실 선반에 올려 주세요. 휴대폰, 지갑 등 귀중품은 열쇠가 있는 사물함에 넣어 주세요.",
             "큰 짐은 프런트 오른쪽 짐 보관실의 유료 사물함(100엔)을 이용해 주세요.",
             "탕에 들어가기 전에 몸을 씻어 주세요.",
             "타월을 탕 속에 넣지 마세요.",
             "수영하거나 물을 튀기지 말고 조용히 입욕해 주세요.",
             "탕물이 매우 뜨겁습니다. 천천히 들어가시고 수분도 챙겨 드세요.",
-            "건물 전체가 금연입니다."
+            "건물 전체가 금연입니다.",
+            "입욕 후에는 2층 대광장 휴게실에서 쉬실 수 있습니다(이용 시간 9:00–20:00)."
           ],
           hoursLabel: "폐관 시간",
           hoursTime: function () { return CONFIG.closingTime + "까지 영업합니다"; },
@@ -674,13 +678,15 @@
 
       /* Guide icons (simple inline SVG, decorative) */
       var GUIDE_ICONS = [
+        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 9 L43 9"/><path d="M12 9 L12 37 L20 37 L20 9"/><path d="M28 9 L28 37 L36 37 L36 9"/><path d="M24 9 L24 30"/></svg>',
         '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="10" y="6" width="28" height="36" rx="3"/><circle cx="24" cy="22" r="4"/><path d="M24 26 L24 33"/></svg>',
         '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="24" rx="3"/><path d="M18 14 L18 10 C18 8 20 6 24 6 C28 6 30 8 30 10 L30 14"/><path d="M24 22 L24 30"/><circle cx="17" cy="42" r="1.6" fill="currentColor"/><circle cx="31" cy="42" r="1.6" fill="currentColor"/></svg>',
         '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 6 L14 16"/><path d="M8 20 C12 16 16 20 20 16 C24 20 28 16 32 20 C36 16 40 20 40 20"/><path d="M10 30 L14 42 M20 30 L22 42 M30 30 L30 42 M38 30 L34 42"/></svg>',
         '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="10" y="10" width="28" height="20" rx="3"/><path d="M6 40 C12 36 18 40 24 40 C30 40 36 36 42 40"/><path d="M17 17 L31 27 M31 17 L17 27" stroke-width="2.5"/></svg>',
         '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 28 L9 20 L21 12 L21 36 L9 28 Z"/><path d="M29 19 L39 29 M39 19 L29 29"/></svg>',
         '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 L30 6 L30 14 C34 17 36 21 36 26 A12 12 0 1 1 12 26 C12 21 14 17 18 14 Z"/><path d="M20 30 C22 28 24 30 26 28"/></svg>',
-        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32 L26 32 L26 40 L6 40 Z"/><path d="M30 32 L42 32 L42 40 L30 40 Z"/><path d="M34 24 C34 20 38 20 38 16 C38 12 34 12 34 8"/><circle cx="24" cy="24" r="21" stroke-width="0"/><path d="M10 38 L38 10" stroke-width="3.5"/></svg>'
+        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32 L26 32 L26 40 L6 40 Z"/><path d="M30 32 L42 32 L42 40 L30 40 Z"/><path d="M34 24 C34 20 38 20 38 16 C38 12 34 12 34 8"/><circle cx="24" cy="24" r="21" stroke-width="0"/><path d="M10 38 L38 10" stroke-width="3.5"/></svg>',
+        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 L12 14 C12 11 14 9 17 9 L31 9 C34 9 36 11 36 14 L36 21"/><path d="M8 25 C8 22 10 21 12 21 L36 21 C38 21 40 22 40 25 L40 33 L8 33 Z"/><path d="M12 33 L12 39 M36 33 L36 39"/></svg>'
       ];
 
       /* ---------------- state ---------------- */
