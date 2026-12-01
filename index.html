@@ -179,9 +179,10 @@
       .review-note { color: var(--ink-soft); font-size: 15px; text-align: center; margin: 16px 0 0; }
 
       /* ---------- staff screen ---------- */
-      .staff-guest-hint { background: var(--staff-bg); margin: -20px -18px 0; padding: 22px 20px 8px; text-align: center; }
+      .staff-guest-hint { background: var(--staff-bg); margin: -20px -18px 0; padding: 22px 20px 16px; text-align: center; }
+      .staff-guest-hint p::after { content: ""; display: block; width: 48px; height: 3px; border-radius: 2px; background: var(--staff-accent); opacity: .55; margin: 14px auto 0; }
       .staff-guest-hint p { margin: 0; color: var(--staff-accent); font-size: 26px; font-weight: 800; line-height: 1.5; letter-spacing: .02em; }
-      .staff-body { background: var(--staff-bg); margin: 0 -18px -40px; padding: 26px 20px 44px; min-height: calc(100vh - 60px); transform: rotate(180deg); }
+      .staff-body { background: var(--staff-bg); margin: 0 -18px -40px; padding: 26px 20px 20px; min-height: calc(100vh - 60px); transform: rotate(180deg); display: flex; flex-direction: column; justify-content: flex-end; }
       .staff-body h2 {
         color: var(--staff-ink); font-size: 34px; margin: 6px 0 4px; text-align: center; letter-spacing: .05em;
       }
@@ -218,10 +219,25 @@
       /* ---------- guide ---------- */
       .guide-list { list-style: none; margin: 0; padding: 0; counter-reset: rule; }
       .guide-item {
-        display: flex; gap: 16px; align-items: flex-start;
+        display: block;
         background: var(--surface); border: 1.5px solid var(--line);
-        border-radius: var(--radius); padding: 18px; margin: 0 0 12px;
+        border-radius: var(--radius); padding: 0; margin: 0 0 12px; overflow: hidden;
+        transition: border-color .25s ease, transform .25s ease;
       }
+      .guide-item.open { border-color: var(--emerald); box-shadow: 0 10px 28px rgba(31, 58, 82, .16); transform: scale(1.015); will-change: transform; }
+      .guide-head {
+        display: flex; gap: 16px; align-items: center; width: 100%;
+        background: none; border: none; padding: 16px 18px; margin: 0;
+        font: inherit; color: inherit; text-align: left; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .guide-title { flex: 1 1 auto; font-size: 19px; font-weight: 700; line-height: 1.4; }
+      .guide-chevron { flex: 0 0 auto; color: var(--muted); display: flex; transition: transform .3s ease; }
+      .guide-item.open .guide-chevron { transform: rotate(180deg); }
+      .guide-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s ease; }
+      .guide-detail > div { overflow: hidden; min-height: 0; }
+      .guide-item.open .guide-detail { grid-template-rows: 1fr; }
+      .guide-detail p { margin: 0; padding: 0 18px 18px; font-size: 17px; font-weight: 500; line-height: 1.55; }
       .guide-num {
         flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%;
         background: var(--indigo); color: #fff;
@@ -229,9 +245,8 @@
         font-size: 24px; font-weight: 800;
       }
       @media (prefers-color-scheme: dark) { .guide-num { background: #2c4f7c; } }
-      .guide-item .g-icon { flex: 0 0 40px; color: var(--emerald); margin-top: 6px; }
-      .guide-item p { margin: 4px 0 0; font-size: 19px; font-weight: 600; line-height: 1.45; }
-      .hours-box {
+      .guide-item .g-icon { flex: 0 0 40px; color: var(--emerald); display: flex; }
+            .hours-box {
         background: var(--emerald-soft); border-radius: var(--radius);
         padding: 18px 20px; margin: 20px 0 0; text-align: center;
       }
@@ -497,23 +512,23 @@
           reviewSub: "Please check your order below.",
           reviewNote: "Please show the next screen to staff, and pay at the register.",
           total: "Total",
-          showStaff: "Show to staff ／ 给店员看",
+          showStaff: "Show to staff",
           staffHint: "Please hold your phone facing our staff<br>and show them this screen.",
           itemAdult: "Admission — Adult", itemChild: "Admission — Child",
           itemPassAdult: "Three-Bath Pass — Adult", itemPassChild: "Three-Bath Pass — Child", itemFace: "Face towel", itemBath: "Bath towel",
           qtySuffix: function (n) { return "× " + n; },
           guideTitle: "Before you bathe",
-          guideSub: "Simple rules for a pleasant bath for everyone.",
+          guideSub: "Tap any item to see the details.",
           guide: [
-            "At the entrance, the <span style='color:#2f6fd0;font-weight:800'>blue curtain</span> is the men's bath, and the <span style='color:#d23b3b;font-weight:800'>red curtain</span> is the women's bath.",
-            "Put your clothes on the shelves in the changing room. Valuables such as your phone and wallet go in a locker with a key.",
-            "Large bags: please use the coin lockers (\u00a5100) in the luggage room, to the right of the front desk.",
-            "Wash your body before entering the bath.",
-            "Keep towels out of the bath water.",
-            "No swimming or splashing. Please bathe quietly.",
-            "The water is very hot. Enter slowly, and remember to drink water.",
-            "No smoking anywhere in the building.",
-            "After your bath, you can rest in the lounge (large hall) on the 2nd floor (open 9:00–20:00)."
+            { t: "<span style='color:#2f6fd0;font-weight:800'>Blue curtain</span> men's · <span style='color:#d23b3b;font-weight:800'>Red curtain</span> women's", d: "The two entrances are side by side — please check the curtain colour before you go in." },
+            { t: "Clothes & valuables", d: "Please leave your clothes on the shelves in the changing room. Keep valuables such as your phone and wallet in a locker with a key, and hold on to the key." },
+            { t: "Large luggage storage", d: "Large bags can go in the ¥100 coin lockers in the luggage room to the right of the front desk." },
+            { t: "Wash before you bathe", d: "Please rinse your body at the showers before getting into the bath — this is basic onsen etiquette in Japan." },
+            { t: "Towels stay out of the water", d: "Please leave towels (including rented ones) at the side of the bath, not in the water." },
+            { t: "No swimming or splashing", d: "Please do not swim, dive or splash in the bath, so that everyone can relax." },
+            { t: "Very hot water — enter slowly", d: "Kusatsu's spring water is very hot. Pour some over yourself first, then get in slowly. Remember to drink water before and after bathing." },
+            { t: "No smoking anywhere", d: "Smoking is not allowed anywhere in the building. Thank you for your cooperation." },
+            { t: "Rest lounge (2nd floor)", d: "After your bath, you are welcome to relax in the large lounge (Ōhiroma) on the 2nd floor. Open 9:00–20:00." }
           ],
           hoursLabel: "CLOSING TIME",
           hoursTime: function () { return "Open until " + CONFIG.closingTime; },
@@ -545,23 +560,23 @@
           reviewSub: "请确认您的选择。",
           reviewNote: "请把下一页出示给店员，并在收银台付款。",
           total: "合计",
-          showStaff: "给店员看 ／ Show to staff",
+          showStaff: "给店员看",
           staffHint: "请把手机朝向工作人员，<br>出示这个画面。",
           itemAdult: "入浴费 — 成人", itemChild: "入浴费 — 儿童",
           itemPassAdult: "三汤巡游手形 — 成人", itemPassChild: "三汤巡游手形 — 儿童", itemFace: "面巾", itemBath: "浴巾",
           qtySuffix: function (n) { return "× " + n + " "; },
           guideTitle: "入浴前须知",
-          guideSub: "几条简单的规则，请大家共同遵守。",
+          guideSub: "点一下任意一条，可以看详细说明。",
           guide: [
-            "入口处：<span style='color:#2f6fd0;font-weight:800'>蓝色门帘</span>是男汤，<span style='color:#d23b3b;font-weight:800'>红色门帘</span>是女汤。",
-            "衣服请放在脱衣室的架子上；手机、钱包等贵重物品请放进带钥匙的储物柜里。",
-            "大件行李请使用前台右侧行李室的付费储物柜（100日元）。",
-            "下池前，请先洗净身体。",
-            "毛巾不要放进池水里。",
-            "不要游泳、嬉水，请安静泡汤。",
-            "池水很烫，请慢慢下池，注意喝水。",
-            "全馆禁烟。",
-            "泡完汤后，可以到二楼的大广间休息室休息（使用时间 9:00–20:00）。"
+            { t: "<span style='color:#2f6fd0;font-weight:800'>蓝色门帘</span>男汤 · <span style='color:#d23b3b;font-weight:800'>红色门帘</span>女汤", d: "两个入口相邻，请确认门帘颜色后再进入，不要走错。" },
+            { t: "衣物与贵重物品", d: "衣服请放在脱衣室的架子上；手机、钱包等贵重物品请放入带钥匙的储物柜，并保管好钥匙。" },
+            { t: "大件行李可寄存", d: "大件行李可放入前台右侧行李室的100日元投币储物柜。" },
+            { t: "先洗净身体再入浴", d: "请先在淋浴区把身体冲洗干净，再进入浴池，这是日本温泉的礼仪。" },
+            { t: "毛巾不要放进浴池", d: "毛巾（包括租用的）请放在池边，不要带入水中。" },
+            { t: "请勿游泳戏水", d: "请勿游泳、跳水或拍打戏水，以免打扰其他客人。" },
+            { t: "泉温高，慢慢入池", d: "草津的泉水温度较高，请先往身上浇些热水适应，再慢慢入池；泡汤前后请注意补充水分。" },
+            { t: "全馆禁烟", d: "馆内所有区域禁止吸烟，敬请配合。" },
+            { t: "二楼有休息室", d: "泡完汤后，可以到二楼的大广间休息室休息。使用时间 9:00–20:00。" }
           ],
           hoursLabel: "闭馆时间",
           hoursTime: function () { return "营业至 " + CONFIG.closingTime; },
@@ -593,23 +608,23 @@
           reviewSub: "請確認您的選擇。",
           reviewNote: "請把下一頁出示給店員，並到櫃檯付款。",
           total: "合計",
-          showStaff: "給店員看 ／ Show to staff",
+          showStaff: "給店員看",
           staffHint: "請把手機朝向工作人員，<br>出示這個畫面。",
           itemAdult: "入浴費 — 成人", itemChild: "入浴費 — 兒童",
           itemPassAdult: "三湯巡遊手形 — 成人", itemPassChild: "三湯巡遊手形 — 兒童", itemFace: "面巾", itemBath: "浴巾",
           qtySuffix: function (n) { return "× " + n + " "; },
           guideTitle: "入浴前須知",
-          guideSub: "幾條簡單的規則，請大家共同遵守。",
+          guideSub: "點一下任意一條，可以看詳細說明。",
           guide: [
-            "入口處：<span style='color:#2f6fd0;font-weight:800'>藍色門簾</span>是男湯，<span style='color:#d23b3b;font-weight:800'>紅色門簾</span>是女湯。",
-            "衣服請放在脫衣室的架子上；手機、錢包等貴重物品請放進帶鑰匙的儲物櫃裡。",
-            "大件行李請使用前台右側行李室的付費儲物櫃（100日元）。",
-            "下池前，請先洗淨身體。",
-            "毛巾不要放進池水裡。",
-            "不要游泳、嬉水，請安靜泡湯。",
-            "池水很燙，請慢慢下池，注意喝水。",
-            "全館禁煙。",
-            "泡完湯後，可以到二樓的大廣間休息室休息（使用時間 9:00–20:00）。"
+            { t: "<span style='color:#2f6fd0;font-weight:800'>藍色門簾</span>男湯 · <span style='color:#d23b3b;font-weight:800'>紅色門簾</span>女湯", d: "兩個入口相鄰，請確認門簾顏色後再進入，不要走錯。" },
+            { t: "衣物與貴重物品", d: "衣服請放在脫衣室的架子上；手機、錢包等貴重物品請放入帶鑰匙的儲物櫃，並保管好鑰匙。" },
+            { t: "大件行李可寄放", d: "大件行李可放入櫃檯右側行李室的100日圓投幣儲物櫃。" },
+            { t: "先洗淨身體再入浴", d: "請先在淋浴區把身體沖洗乾淨，再進入浴池，這是日本溫泉的禮儀。" },
+            { t: "毛巾不要放進浴池", d: "毛巾（包括租用的）請放在池邊，不要帶入水中。" },
+            { t: "請勿游泳戲水", d: "請勿游泳、跳水或拍打戲水，以免打擾其他客人。" },
+            { t: "泉溫高，慢慢入池", d: "草津的泉水溫度較高，請先往身上澆些熱水適應，再慢慢入池；泡湯前後請注意補充水分。" },
+            { t: "全館禁煙", d: "館內所有區域禁止吸煙，敬請配合。" },
+            { t: "二樓有休息室", d: "泡完湯後，可以到二樓的大廣間休息室休息。使用時間 9:00–20:00。" }
           ],
           hoursLabel: "閉館時間",
           hoursTime: function () { return "營業至 " + CONFIG.closingTime; },
@@ -641,23 +656,23 @@
           reviewSub: "선택하신 내용을 확인해 주세요.",
           reviewNote: "다음 화면을 직원에게 보여 주시고, 계산대에서 결제해 주세요.",
           total: "합계",
-          showStaff: "직원에게 보여주기 ／ Show to staff",
+          showStaff: "직원에게 보여주기",
           staffHint: "이 화면이 직원을 향하게 하여<br>보여 주세요.",
           itemAdult: "입욕료 — 성인", itemChild: "입욕료 — 어린이",
           itemPassAdult: "산유 메구리 테가타 — 성인", itemPassChild: "산유 메구리 테가타 — 어린이", itemFace: "페이스 타월", itemBath: "바스타월",
           qtySuffix: function (n) { return "× " + n + " "; },
           guideTitle: "입욕 전 안내",
-          guideSub: "모두가 기분 좋게 이용할 수 있도록 규칙을 지켜 주세요.",
+          guideSub: "항목을 누르면 자세한 내용이 나옵니다.",
           guide: [
-            "입구에서 <span style='color:#2f6fd0;font-weight:800'>파란색 커튼</span>은 남성탕, <span style='color:#d23b3b;font-weight:800'>빨간색 커튼</span>은 여성탕입니다.",
-            "옷은 탈의실 선반에 올려 주세요. 휴대폰, 지갑 등 귀중품은 열쇠가 있는 사물함에 넣어 주세요.",
-            "큰 짐은 프런트 오른쪽 짐 보관실의 유료 사물함(100엔)을 이용해 주세요.",
-            "탕에 들어가기 전에 몸을 씻어 주세요.",
-            "타월을 탕 속에 넣지 마세요.",
-            "수영하거나 물을 튀기지 말고 조용히 입욕해 주세요.",
-            "탕물이 매우 뜨겁습니다. 천천히 들어가시고 수분도 챙겨 드세요.",
-            "건물 전체가 금연입니다.",
-            "입욕 후에는 2층 대광장 휴게실에서 쉬실 수 있습니다(이용 시간 9:00–20:00)."
+            { t: "<span style='color:#2f6fd0;font-weight:800'>파란색 커튼</span> 남성탕 · <span style='color:#d23b3b;font-weight:800'>빨간색 커튼</span> 여성탕", d: "입구가 나란히 있으니 커튼 색을 확인하고 들어가 주세요." },
+            { t: "옷과 귀중품 보관", d: "옷은 탈의실 선반에 두시고, 휴대폰·지갑 등 귀중품은 열쇠가 있는 로커에 넣고 열쇠를 잘 보관해 주세요." },
+            { t: "큰 짐 보관", d: "큰 짐은 프런트 오른쪽 짐 보관실의 100엔 동전 로커에 넣을 수 있습니다." },
+            { t: "입욕 전 몸 씻기", d: "샤워장에서 몸을 깨끗이 씻은 뒤 탕에 들어가 주세요. 일본 온천의 기본 예절입니다." },
+            { t: "수건은 물에 넣지 않기", d: "수건(대여한 것 포함)은 탕 옆에 두고 물에 넣지 마세요." },
+            { t: "수영·물장구 금지", d: "다른 손님을 위해 탕 안에서 수영하거나 물을 튀기지 마세요." },
+            { t: "물이 뜨거우니 천천히 입욕", d: "구사쓰 온천수는 매우 뜨겁습니다. 몸에 물을 끼얹어 적응한 뒤 천천히 들어가세요. 입욕 전후에는 수분을 보충해 주세요." },
+            { t: "전관 금연", d: "건물 내 모든 구역에서 흡연할 수 없습니다. 협조 부탁드립니다." },
+            { t: "2층 휴게실", d: "입욕 후에는 2층 대광간 휴게실에서 쉬실 수 있습니다. 이용 시간 9:00–20:00." }
           ],
           hoursLabel: "폐관 시간",
           hoursTime: function () { return CONFIG.closingTime + "까지 영업합니다"; },
@@ -796,15 +811,30 @@
       function renderGuide() {
         var dict = t();
         var html = "";
-        dict.guide.forEach(function (text, i) {
-          html += '<li class="guide-item"><div class="guide-num">' + (i + 1) + '</div>' +
-                  '<div class="g-icon" aria-hidden="true">' + GUIDE_ICONS[i] + '</div>' +
-                  "<p>" + text + "</p></li>";
+        var chevron = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+        dict.guide.forEach(function (item, i) {
+          html += '<li class="guide-item"><button type="button" class="guide-head">' +
+                  '<span class="guide-num">' + (i + 1) + '</span>' +
+                  '<span class="g-icon" aria-hidden="true">' + GUIDE_ICONS[i] + '</span>' +
+                  '<span class="guide-title">' + item.t + '</span>' +
+                  '<span class="guide-chevron" aria-hidden="true">' + chevron + '</span></button>' +
+                  '<div class="guide-detail"><div><p>' + item.d + '</p></div></div></li>';
         });
         document.getElementById("guide-list").innerHTML = html;
         document.getElementById("hours-time").textContent = dict.hoursTime();
         document.getElementById("hours-note").textContent = dict.hoursNote();
       }
+
+      document.getElementById("guide-list").addEventListener("click", function (ev) {
+        var head = ev.target.closest(".guide-head");
+        if (!head) return;
+        var item = head.parentElement;
+        var willOpen = !item.classList.contains("open");
+        document.querySelectorAll("#guide-list .guide-item.open").forEach(function (other) {
+          other.classList.remove("open");
+        });
+        if (willOpen) item.classList.add("open");
+      });
 
       function syncAll() { applyI18n(); syncCounts(); }
 
