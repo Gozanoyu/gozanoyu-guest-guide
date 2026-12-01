@@ -180,7 +180,7 @@
 
       /* ---------- staff screen ---------- */
       .staff-guest-hint { background: var(--staff-bg); margin: -20px -18px 0; padding: 22px 20px 8px; text-align: center; }
-      .staff-guest-hint p { margin: 0; color: var(--staff-accent); font-size: 22px; font-weight: 800; line-height: 1.5; letter-spacing: .02em; }
+      .staff-guest-hint p { margin: 0; color: var(--staff-accent); font-size: 26px; font-weight: 800; line-height: 1.5; letter-spacing: .02em; }
       .staff-body { background: var(--staff-bg); margin: 0 -18px -40px; padding: 26px 20px 44px; min-height: calc(100vh - 60px); transform: rotate(180deg); }
       .staff-body h2 {
         color: var(--staff-ink); font-size: 34px; margin: 6px 0 4px; text-align: center; letter-spacing: .05em;
@@ -498,7 +498,7 @@
           reviewNote: "Please show the next screen to staff, and pay at the register.",
           total: "Total",
           showStaff: "Show to staff ／ 给店员看",
-          staffHint: "Please hold your phone facing our staff and show them this screen.",
+          staffHint: "Please hold your phone facing our staff<br>and show them this screen.",
           itemAdult: "Admission — Adult", itemChild: "Admission — Child",
           itemPassAdult: "Three-Bath Pass — Adult", itemPassChild: "Three-Bath Pass — Child", itemFace: "Face towel", itemBath: "Bath towel",
           qtySuffix: function (n) { return "× " + n; },
@@ -546,7 +546,7 @@
           reviewNote: "请把下一页出示给店员，并在收银台付款。",
           total: "合计",
           showStaff: "给店员看 ／ Show to staff",
-          staffHint: "请把手机朝向工作人员，出示这个画面。",
+          staffHint: "请把手机朝向工作人员，<br>出示这个画面。",
           itemAdult: "入浴费 — 成人", itemChild: "入浴费 — 儿童",
           itemPassAdult: "三汤巡游手形 — 成人", itemPassChild: "三汤巡游手形 — 儿童", itemFace: "面巾", itemBath: "浴巾",
           qtySuffix: function (n) { return "× " + n + " "; },
@@ -594,7 +594,7 @@
           reviewNote: "請把下一頁出示給店員，並到櫃檯付款。",
           total: "合計",
           showStaff: "給店員看 ／ Show to staff",
-          staffHint: "請把手機朝向工作人員，出示這個畫面。",
+          staffHint: "請把手機朝向工作人員，<br>出示這個畫面。",
           itemAdult: "入浴費 — 成人", itemChild: "入浴費 — 兒童",
           itemPassAdult: "三湯巡遊手形 — 成人", itemPassChild: "三湯巡遊手形 — 兒童", itemFace: "面巾", itemBath: "浴巾",
           qtySuffix: function (n) { return "× " + n + " "; },
@@ -642,7 +642,7 @@
           reviewNote: "다음 화면을 직원에게 보여 주시고, 계산대에서 결제해 주세요.",
           total: "합계",
           showStaff: "직원에게 보여주기 ／ Show to staff",
-          staffHint: "이 화면이 직원을 향하게 하여 보여 주세요.",
+          staffHint: "이 화면이 직원을 향하게 하여<br>보여 주세요.",
           itemAdult: "입욕료 — 성인", itemChild: "입욕료 — 어린이",
           itemPassAdult: "산유 메구리 테가타 — 성인", itemPassChild: "산유 메구리 테가타 — 어린이", itemFace: "페이스 타월", itemBath: "바스타월",
           qtySuffix: function (n) { return "× " + n + " "; },
@@ -737,7 +737,7 @@
           var key = el.getAttribute("data-i18n");
           var val = dict[key];
           if (typeof val === "function") val = val(parseInt(el.getAttribute("data-step") || "0", 10));
-          if (typeof val === "string") { if (key === "passSub") el.innerHTML = val; else el.textContent = val; }
+          if (typeof val === "string") { if (key === "passSub" || key === "staffHint") el.innerHTML = val; else el.textContent = val; }
         });
         document.querySelectorAll("[data-price]").forEach(function (el) {
           el.textContent = yen(CONFIG.prices[el.getAttribute("data-price")]);
