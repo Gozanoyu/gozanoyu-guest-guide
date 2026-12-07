@@ -103,6 +103,10 @@
       .lang-btn:active { border-color: var(--emerald); background: var(--emerald-soft); }
       .lang-btn .arrow { color: var(--emerald); font-size: 26px; }
       .lang-note { text-align: center; color: var(--ink-soft); font-size: 14px; margin-top: 10px; }
+      .ticket-btn { min-height: 96px; }
+      .ticket-btn .ticket-main { display: block; }
+      .ticket-btn small { display: block; margin-top: 5px; color: var(--ink-soft); font-size: 15px; font-weight: 500; line-height: 1.35; }
+      .ticket-btn:active small { color: var(--emerald); }
 
       .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
       .choice-btn {
@@ -277,7 +281,29 @@
         <p class="lang-note">Please choose your language ／ 请选择您的语言</p>
       </section>
 
-      <!-- ============ STEP 2 · GUESTS ============ -->
+      <!-- ============ STEP 2 · TICKET STATUS ============ -->
+      <section class="screen" id="scr-ticket">
+        <div class="step-head">
+          <h2 data-i18n="ticketTitle"></h2>
+          <p data-i18n="ticketSub"></p>
+        </div>
+
+        <button class="lang-btn ticket-btn" id="btn-ticket-no">
+          <span><span class="ticket-main" data-i18n="ticketNo"></span><small data-i18n="ticketNoSub"></small></span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="lang-btn ticket-btn" id="btn-ticket-yes">
+          <span><span class="ticket-main" data-i18n="ticketYes"></span><small data-i18n="ticketYesSub"></small></span>
+          <span class="arrow">›</span>
+        </button>
+
+
+        <div class="nav">
+          <button class="btn-back" data-back="lang">‹ <span data-i18n="back"></span></button>
+        </div>
+      </section>
+
+      <!-- ============ STEP 3 · GUESTS ============ -->
       <section class="screen" id="scr-guests">
         <p class="progress-label" data-i18n="stepOf" data-step="1"></p>
         <div class="progress"><span class="dot done"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
@@ -312,11 +338,11 @@
 
         <div class="nav">
           <button class="btn-primary" id="btn-guests-next" data-i18n="next"></button>
-          <button class="btn-back" data-back="lang">‹ <span data-i18n="back"></span></button>
+          <button class="btn-back" data-back="ticket">‹ <span data-i18n="back"></span></button>
         </div>
       </section>
 
-      <!-- ============ STEP 3 · PASS ============ -->
+      <!-- ============ STEP 4 · PASS ============ -->
       <section class="screen" id="scr-pass">
         <p class="progress-label" data-i18n="stepOf" data-step="2"></p>
         <div class="progress"><span class="dot done"></span><span class="dot done"></span><span class="dot"></span><span class="dot"></span></div>
@@ -365,7 +391,7 @@
         </div>
       </section>
 
-      <!-- ============ STEP 4 · TOWELS ============ -->
+      <!-- ============ STEP 5 · TOWELS ============ -->
       <section class="screen" id="scr-towels">
         <p class="progress-label" data-i18n="stepOf" data-step="3"></p>
         <div class="progress"><span class="dot done"></span><span class="dot done"></span><span class="dot done"></span><span class="dot"></span></div>
@@ -404,7 +430,7 @@
         </div>
       </section>
 
-      <!-- ============ STEP 5 · REVIEW ============ -->
+      <!-- ============ STEP 6 · REVIEW ============ -->
       <section class="screen" id="scr-review">
         <p class="progress-label" data-i18n="stepOf" data-step="4"></p>
         <div class="progress"><span class="dot done"></span><span class="dot done"></span><span class="dot done"></span><span class="dot done"></span></div>
@@ -424,7 +450,7 @@
         </div>
       </section>
 
-      <!-- ============ STEP 6 · STAFF SCREEN (Japanese) ============ -->
+      <!-- ============ STEP 7 · STAFF SCREEN (Japanese) ============ -->
       <section class="screen" id="scr-staff">
         <div class="staff-guest-hint"><p data-i18n="staffHint"></p></div>
         <div class="staff-body">
@@ -441,7 +467,7 @@
         </div>
       </section>
 
-      <!-- ============ STEP 7 · GUIDE ============ -->
+      <!-- ============ STEP 8 · GUIDE ============ -->
       <section class="screen" id="scr-guide">
         <div class="step-head">
           <h2 data-i18n="guideTitle"></h2>
@@ -492,6 +518,10 @@
           next: "Next ›", back: "Back", subtotal: "Subtotal:",
           perPerson: " / person", perPiece: " / towel",
           peopleUnit: "", ticketUnit: "", pieceUnit: "",
+          ticketTitle: "Have you already bought your ticket?",
+          ticketSub: "If you already have a ticket, you can go straight to the bathing guide.",
+          ticketYes: "Yes, I have a ticket", ticketYesSub: "Go to the bathing guide",
+          ticketNo: "Not yet", ticketNoSub: "Choose the number of guests",
           guestsTitle: "How many people?",
           guestsSub: "Choose the number of adults and children.",
                               adult: "Adults", adultDesc: "Junior high school students and older",
@@ -540,6 +570,10 @@
           next: "下一步 ›", back: "返回", subtotal: "小计：",
           perPerson: " / 人", perPiece: " / 条",
           peopleUnit: "人", ticketUnit: "张", pieceUnit: "条",
+          ticketTitle: "您已经买好票了吗？",
+          ticketSub: "如果已经购票，可以直接查看入浴须知。",
+          ticketYes: "已经买好了", ticketYesSub: "直接查看入浴须知",
+          ticketNo: "还没有买", ticketNoSub: "选择人数",
           guestsTitle: "一共几位？",
           guestsSub: "请选择成人和儿童的人数。",
                               adult: "成人", adultDesc: "中学生及以上",
@@ -588,6 +622,10 @@
           next: "下一步 ›", back: "返回", subtotal: "小計：",
           perPerson: " / 人", perPiece: " / 條",
           peopleUnit: "人", ticketUnit: "張", pieceUnit: "條",
+          ticketTitle: "您已經買好票了嗎？",
+          ticketSub: "如果已經購票，可以直接查看入浴須知。",
+          ticketYes: "已經買好了", ticketYesSub: "直接查看入浴須知",
+          ticketNo: "還沒有買", ticketNoSub: "選擇人數",
           guestsTitle: "一共幾位？",
           guestsSub: "請選擇成人和兒童的人數。",
           adult: "成人", adultDesc: "中學生及以上",
@@ -636,6 +674,10 @@
           next: "다음 ›", back: "뒤로", subtotal: "소계:",
           perPerson: " / 1인", perPiece: " / 1장",
           peopleUnit: "명", ticketUnit: "장", pieceUnit: "장",
+          ticketTitle: "이미 표를 구매하셨나요?",
+          ticketSub: "이미 구매하셨다면 입욕 안내를 바로 보실 수 있습니다.",
+          ticketYes: "네, 구매했습니다", ticketYesSub: "입욕 안내 보기",
+          ticketNo: "아직 구매하지 않았습니다", ticketNoSub: "인원 선택",
           guestsTitle: "몇 분이세요?",
           guestsSub: "성인과 어린이 인원을 선택해 주세요.",
           adult: "성인", adultDesc: "중학생 이상",
@@ -738,7 +780,7 @@
       }
 
       /* ---------------- rendering ---------------- */
-      var screens = ["lang", "guests", "pass", "towels", "review", "staff", "guide"];
+      var screens = ["lang", "ticket", "guests", "pass", "towels", "review", "staff", "guide"];
       function show(name) {
         screens.forEach(function (s) {
           document.getElementById("scr-" + s).classList.toggle("active", s === name);
@@ -843,8 +885,17 @@
         btn.addEventListener("click", function () {
           state.lang = btn.getAttribute("data-lang");
           syncAll();
-          show("guests");
+          show("ticket");
         });
+      });
+
+      document.getElementById("btn-ticket-yes").addEventListener("click", function () {
+        renderGuide();
+        show("guide");
+      });
+
+      document.getElementById("btn-ticket-no").addEventListener("click", function () {
+        show("guests");
       });
 
       document.querySelectorAll("[data-step-btn]").forEach(function (btn) {
