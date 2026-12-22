@@ -103,10 +103,23 @@
       .lang-btn:active { border-color: var(--emerald); background: var(--emerald-soft); }
       .lang-btn .arrow { color: var(--emerald); font-size: 26px; }
       .lang-note { text-align: center; color: var(--ink-soft); font-size: 14px; margin-top: 10px; }
-      .ticket-btn { min-height: 96px; }
-      .ticket-btn .ticket-main { display: block; }
-      .ticket-btn small { display: block; margin-top: 5px; color: var(--ink-soft); font-size: 15px; font-weight: 500; line-height: 1.35; }
-      .ticket-btn:active small { color: var(--emerald); }
+      .menu-btn { min-height: 96px; }
+      .menu-btn .menu-main { display: block; }
+      .menu-btn small { display: block; margin-top: 5px; color: var(--ink-soft); font-size: 15px; font-weight: 500; line-height: 1.35; }
+      .menu-btn:active small { color: var(--emerald); }
+      .menu-btn:disabled { background: var(--surface-2); color: var(--ink-soft); opacity: .5; cursor: not-allowed; }
+      .menu-btn:disabled .arrow { color: var(--ink-soft); }
+      .yukata-placeholder {
+        border: 1.5px dashed var(--line); border-radius: var(--radius);
+        background: var(--surface); padding: 38px 24px; text-align: center;
+        color: var(--ink-soft); font-size: 17px; line-height: 1.6;
+      }
+      .yukata-placeholder .yukata-icon {
+        width: 76px; height: 76px; margin: 0 auto 18px; border-radius: 50%;
+        background: var(--emerald-soft); color: var(--emerald);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .yukata-placeholder p { margin: 0; }
 
       .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
       .choice-btn {
@@ -191,15 +204,23 @@
         color: var(--staff-ink); font-size: 34px; margin: 6px 0 4px; text-align: center; letter-spacing: .05em;
       }
       .staff-body .staff-sub { color: var(--staff-soft); text-align: center; font-size: 17px; margin: 0 0 22px; }
-      .staff-receipt { background: var(--staff-surface); border-radius: var(--radius); padding: 6px 20px; }
+      .staff-receipt { background: var(--staff-surface); border-radius: var(--radius); padding: 4px 18px; }
       .staff-row {
-        display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-        padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.16);
+        display: flex; justify-content: space-between; align-items: center; gap: 16px;
+        padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.16);
       }
       .staff-row:last-child { border-bottom: none; }
-      .staff-row .s-name { color: var(--staff-ink); font-size: 24px; font-weight: 700; }
-      .staff-row .s-name small { display: block; color: var(--staff-soft); font-size: 16px; font-weight: 500; margin-top: 2px; }
-      .staff-row .s-amt { color: var(--staff-ink); font-size: 24px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .staff-row .s-main { flex: 1 1 auto; min-width: 0; }
+      .staff-row .s-name { color: var(--staff-ink); font-size: 30px; font-weight: 800; line-height: 1.25; }
+      .staff-row .s-detail { color: var(--staff-soft); font-size: 16px; font-weight: 500; margin-top: 5px; font-variant-numeric: tabular-nums; }
+      .staff-row .s-qty {
+        flex: 0 0 auto; min-width: 104px; text-align: center;
+        color: var(--staff-accent); background: rgba(255,209,102,.13);
+        border: 2px solid rgba(255,209,102,.55); border-radius: 14px;
+        padding: 8px 12px; font-size: 46px; font-weight: 900; line-height: 1;
+        white-space: nowrap; font-variant-numeric: tabular-nums;
+      }
+      .staff-row .s-qty small { font-size: 24px; font-weight: 800; margin-left: 2px; }
       .staff-total {
         display: flex; justify-content: space-between; align-items: baseline;
         padding: 22px 4px 0;
@@ -221,27 +242,84 @@
       }
 
       /* ---------- guide ---------- */
-      .guide-list { list-style: none; margin: 0; padding: 0; counter-reset: rule; }
+      .guide-nav {
+        position: sticky; top: 10px; z-index: 20;
+        display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
+        background: var(--surface); border: 1.5px solid var(--line);
+        border-radius: 999px; padding: 6px; margin: 0 0 26px;
+        box-shadow: 0 8px 24px rgba(31, 58, 82, .10);
+      }
+      .guide-nav button {
+        min-height: 44px; border: none; border-radius: 999px;
+        background: transparent; color: var(--ink-soft);
+        font-size: 15px; font-weight: 700; padding: 8px 4px;
+      }
+      .guide-nav button.active { background: var(--emerald); color: #fff; }
+      .guide-section { margin: 0 0 30px; scroll-margin-top: 84px; }
+      .guide-section:last-child { margin-bottom: 0; }
+      .guide-section-head { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+      .guide-section-index {
+        flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%;
+        background: var(--emerald); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 19px; font-weight: 800;
+      }
+      .guide-section-head h3 { margin: 0; font-size: 23px; line-height: 1.3; }
+      .guide-section-head::after { content: ""; flex: 1; height: 1.5px; background: var(--line); }
+      .guide-list { list-style: none; margin: 0; padding: 0; }
       .guide-item {
         display: block;
         background: var(--surface); border: 1.5px solid var(--line);
         border-radius: var(--radius); padding: 0; margin: 0 0 12px; overflow: hidden;
         transition: border-color .25s ease, transform .25s ease;
       }
-      .guide-item.open { border-color: var(--emerald); box-shadow: 0 10px 28px rgba(31, 58, 82, .16); transform: scale(1.015); will-change: transform; }
+      .guide-item.open { border-color: var(--emerald); }
       .guide-head {
-        display: flex; gap: 16px; align-items: center; width: 100%;
+        display: flex; gap: 16px; align-items: flex-start; width: 100%;
         background: none; border: none; padding: 16px 18px; margin: 0;
         font: inherit; color: inherit; text-align: left; cursor: pointer;
         -webkit-tap-highlight-color: transparent;
       }
-      .guide-title { flex: 1 1 auto; font-size: 19px; font-weight: 700; line-height: 1.4; }
+      .guide-head-static { cursor: default; }
+      .guide-copy { flex: 1 1 auto; min-width: 0; }
+      .guide-title { display: block; font-size: 19px; font-weight: 700; line-height: 1.4; }
+      .guide-summary { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 16px; font-weight: 500; line-height: 1.5; }
+      .guide-item-highlight { background: var(--emerald-soft); border-color: var(--vermillion); }
+      .guide-time-emphasis { color: var(--vermillion); font-size: 1.35em; font-weight: 900; white-space: nowrap; }
       .guide-chevron { flex: 0 0 auto; color: var(--muted); display: flex; transition: transform .3s ease; }
       .guide-item.open .guide-chevron { transform: rotate(180deg); }
       .guide-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s ease; }
       .guide-detail > div { overflow: hidden; min-height: 0; }
       .guide-item.open .guide-detail { grid-template-rows: 1fr; }
       .guide-detail p { margin: 0; padding: 0 18px 18px; font-size: 17px; font-weight: 500; line-height: 1.55; }
+      .guide-storage-list { margin: 0; padding: 0 18px 18px 38px; color: var(--ink-soft); font-size: 16px; font-weight: 500; line-height: 1.55; }
+      .guide-storage-list li { margin: 0 0 6px; }
+      .guide-storage-list li:last-child { margin-bottom: 0; }
+      .guide-storage-list strong { color: var(--ink); }
+      .guide-menu { padding: 2px 18px 18px; }
+      .guide-menu h4 { margin: 14px 0 8px; font-size: 15px; font-weight: 800; letter-spacing: .05em; color: var(--emerald); }
+      .guide-menu h4:first-child { margin-top: 0; }
+      .guide-price-row {
+        display: flex; align-items: baseline; gap: 12px;
+        padding: 7px 0; border-bottom: 1px dotted var(--line);
+        font-size: 16px; font-weight: 500;
+      }
+      .guide-price-row .p-name { flex: 1 1 auto; }
+      .guide-price-row .p-price { flex: 0 0 auto; font-weight: 800; color: var(--vermillion); white-space: nowrap; }
+      .guide-menu-note { margin: 14px 0 0; color: var(--ink-soft); font-size: 15px; font-weight: 500; line-height: 1.55; }
+      .guide-rules {
+        background: var(--emerald-soft); border: 1.5px solid var(--line);
+        border-radius: var(--radius); padding: 15px 16px; margin: 0 0 12px;
+      }
+      .guide-rules-title { font-size: 14px; font-weight: 800; letter-spacing: .06em; color: var(--emerald); margin: 0 0 10px; }
+      .guide-rule-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .guide-rule-chip {
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px;
+        padding: 7px 12px; font-size: 15px; font-weight: 700; line-height: 1.35;
+      }
+      .guide-rule-chip.positive { border-color: var(--emerald); color: var(--emerald); }
+      .guide-actions { display: grid; grid-template-columns: 1fr 1.35fr; gap: 12px; margin-top: 26px; }
+      .guide-actions .btn-back { align-self: stretch; text-align: center; }
       .guide-num {
         flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%;
         background: var(--indigo); color: #fff;
@@ -250,13 +328,6 @@
       }
       @media (prefers-color-scheme: dark) { .guide-num { background: #2c4f7c; } }
       .guide-item .g-icon { flex: 0 0 40px; color: var(--emerald); display: flex; }
-            .hours-box {
-        background: var(--emerald-soft); border-radius: var(--radius);
-        padding: 18px 20px; margin: 20px 0 0; text-align: center;
-      }
-      .hours-box .h-label { font-size: 15px; color: var(--emerald); font-weight: 700; letter-spacing: .08em; }
-      .hours-box .h-time { font-size: 27px; font-weight: 800; margin-top: 4px; }
-      .hours-box .h-note { font-size: 15px; color: var(--ink-soft); margin-top: 4px; }
 
       .hidden { display: none !important; }
     </style>
@@ -281,22 +352,25 @@
         <p class="lang-note">Please choose your language ／ 请选择您的语言</p>
       </section>
 
-      <!-- ============ STEP 2 · TICKET STATUS ============ -->
-      <section class="screen" id="scr-ticket">
+      <!-- ============ STEP 2 · MENU ============ -->
+      <section class="screen" id="scr-menu">
         <div class="step-head">
-          <h2 data-i18n="ticketTitle"></h2>
-          <p data-i18n="ticketSub"></p>
+          <h2 data-i18n="menuTitle"></h2>
+          <p data-i18n="menuSub"></p>
         </div>
 
-        <button class="lang-btn ticket-btn" id="btn-ticket-no">
-          <span><span class="ticket-main" data-i18n="ticketNo"></span><small data-i18n="ticketNoSub"></small></span>
+        <button class="lang-btn menu-btn" id="btn-menu-tickets">
+          <span><span class="menu-main" data-i18n="menuTickets"></span><small data-i18n="menuTicketsSub"></small></span>
           <span class="arrow">›</span>
         </button>
-        <button class="lang-btn ticket-btn" id="btn-ticket-yes">
-          <span><span class="ticket-main" data-i18n="ticketYes"></span><small data-i18n="ticketYesSub"></small></span>
+        <button class="lang-btn menu-btn" id="btn-menu-guide">
+          <span><span class="menu-main" data-i18n="menuGuide"></span><small data-i18n="menuGuideSub"></small></span>
           <span class="arrow">›</span>
         </button>
-
+        <button class="lang-btn menu-btn" id="btn-menu-yukata" disabled aria-disabled="true">
+          <span><span class="menu-main" data-i18n="menuYukata"></span><small data-i18n="menuYukataSub"></small></span>
+          <span class="arrow">›</span>
+        </button>
 
         <div class="nav">
           <button class="btn-back" data-back="lang">‹ <span data-i18n="back"></span></button>
@@ -338,7 +412,7 @@
 
         <div class="nav">
           <button class="btn-primary" id="btn-guests-next" data-i18n="next"></button>
-          <button class="btn-back" data-back="ticket">‹ <span data-i18n="back"></span></button>
+          <button class="btn-back" data-back="menu">‹ <span data-i18n="back"></span></button>
         </div>
       </section>
 
@@ -445,7 +519,7 @@
         </div>
         <p class="review-note" data-i18n="reviewNote"></p>
         <div class="nav">
-          <button class="btn-primary" id="btn-show-staff" data-i18n="showStaff"></button>
+          <button class="btn-primary" id="btn-show-staff" data-i18n="continueLabel"></button>
           <button class="btn-back" data-back="towels">‹ <span data-i18n="back"></span></button>
         </div>
       </section>
@@ -471,17 +545,39 @@
       <section class="screen" id="scr-guide">
         <div class="step-head">
           <h2 data-i18n="guideTitle"></h2>
-          <p data-i18n="guideSub"></p>
         </div>
-        <ol class="guide-list" id="guide-list"></ol>
-        
-        <div class="hours-box">
-          <div class="h-label" data-i18n="hoursLabel"></div>
-          <div class="h-time" id="hours-time"></div>
-          <div class="h-note" id="hours-note"></div>
-        </div>
-        <div class="nav">
+        <nav class="guide-nav" aria-label="Guide sections">
+          <button type="button" class="active" data-guide-target="guide-section-before" data-i18n="guideSectionBefore"></button>
+          <button type="button" data-guide-target="guide-section-during" data-i18n="guideSectionDuring"></button>
+          <button type="button" data-guide-target="guide-section-after" data-i18n="guideSectionAfter"></button>
+        </nav>
+        <div id="guide-list"></div>
+        <div class="guide-actions">
+          <button class="btn-back" data-back="menu">‹ <span data-i18n="guideBackToMenu"></span></button>
           <button class="btn-primary green" id="btn-finish" data-i18n="finish"></button>
+        </div>
+      </section>
+
+      <!-- ============ YUKATA INFO ============ -->
+      <section class="screen" id="scr-yukata">
+        <div class="step-head">
+          <h2 data-i18n="yukataTitle"></h2>
+          <p data-i18n="yukataSub"></p>
+        </div>
+
+        <div class="yukata-placeholder">
+          <div class="yukata-icon" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 7 11 18l9 10v29h24V28l9-10L40 7l-8 13z"/>
+              <path d="M24 7l8 13 8-13"/>
+              <path d="M20 37h24"/>
+            </svg>
+          </div>
+          <p data-i18n="yukataPlaceholder"></p>
+        </div>
+
+        <div class="nav">
+          <button class="btn-back" data-back="menu">‹ <span data-i18n="back"></span></button>
         </div>
       </section>
 
@@ -518,10 +614,14 @@
           next: "Next ›", back: "Back", subtotal: "Subtotal:",
           perPerson: " / person", perPiece: " / towel",
           peopleUnit: "", ticketUnit: "", pieceUnit: "",
-          ticketTitle: "Have you already bought your ticket?",
-          ticketSub: "If you already have a ticket, you can go straight to the bathing guide.",
-          ticketYes: "Yes, I have a ticket", ticketYesSub: "Go to the bathing guide",
-          ticketNo: "Not yet", ticketNoSub: "Choose the number of guests",
+          menuTitle: "What would you like to do?",
+          menuSub: "Please choose one.",
+          menuTickets: "Tickets", menuTicketsSub: "Buy admission or a pass",
+          menuGuide: "Bathing guide", menuGuideSub: "View bathing etiquette and facility information",
+          menuYukata: "Yukata", menuYukataSub: "Coming soon",
+          yukataTitle: "Yukata rental",
+          yukataSub: "Information about renting a yukata.",
+          yukataPlaceholder: "Rental details will be added here.",
           guestsTitle: "How many people?",
           guestsSub: "Choose the number of adults and children.",
                               adult: "Adults", adultDesc: "Junior high school students and older",
@@ -542,27 +642,30 @@
           reviewSub: "Please check your order below.",
           reviewNote: "Please show the next screen to staff, and pay at the register.",
           total: "Total",
-          showStaff: "Show to staff",
+          continueLabel: "Continue ›",
           staffHint: "Please hold your phone facing our staff<br>and show them this screen.",
           itemAdult: "Admission — Adult", itemChild: "Admission — Child",
           itemPassAdult: "Three-Bath Pass — Adult", itemPassChild: "Three-Bath Pass — Child", itemFace: "Face towel", itemBath: "Bath towel",
           qtySuffix: function (n) { return "× " + n; },
-          guideTitle: "Before you bathe",
-          guideSub: "Tap any item to see the details.",
+          guideTitle: "Bathing guide",
+          guideSectionBefore: "Before bathing", guideSectionDuring: "While bathing", guideSectionAfter: "After bathing",
+          guideHouseRulesTitle: "HOUSE RULES", guideNoSmoking: "No smoking anywhere", guideNoPhotos: "No photography", guideTattoosWelcome: "Tattoos are welcome",
+          guideBackToMenu: "Back to menu",
           guide: [
-            { t: "<span style='color:#2f6fd0;font-weight:800'>Blue curtain</span> men's · <span style='color:#d23b3b;font-weight:800'>Red curtain</span> women's", d: "The two entrances are side by side — please check the curtain colour before you go in." },
-            { t: "Clothes & valuables", d: "Please leave your clothes on the shelves in the changing room. Keep valuables such as your phone and wallet in a locker with a key, and hold on to the key." },
-            { t: "Large luggage storage", d: "Large bags can go in the ¥100 coin lockers in the luggage room to the right of the front desk." },
-            { t: "Wash before you bathe", d: "Please rinse your body at the showers before getting into the bath — this is basic onsen etiquette in Japan." },
-            { t: "Towels stay out of the water", d: "Please leave towels (including rented ones) at the side of the bath, not in the water." },
-            { t: "No swimming or splashing", d: "Please do not swim, dive or splash in the bath, so that everyone can relax." },
-            { t: "Very hot water — enter slowly", d: "Kusatsu's spring water is very hot. Pour some over yourself first, then get in slowly. Remember to drink water before and after bathing." },
-            { t: "No smoking anywhere", d: "Smoking is not allowed anywhere in the building. Thank you for your cooperation." },
-            { t: "Rest lounge (2nd floor)", d: "After your bath, you are welcome to relax in the large lounge (Ōhiroma) on the 2nd floor. Open 9:00–20:00." }
+            { t: "Find the right entrance", d: "<span style='color:#2f6fd0;font-weight:800'>Blue curtain</span> = men's bath · <span style='color:#d23b3b;font-weight:800'>Red curtain</span> = women's bath. The entrances are side by side, so please check before you go in." },
+            { t: "Put your things away", s: "Clothes, valuables and large luggage each have their own place.", d: "<ul class='guide-storage-list'><li><strong>Clothes:</strong> shelves in the changing room</li><li><strong>Valuables:</strong> locker with a key — please keep the key with you</li><li><strong>Large luggage:</strong> ¥100 coin lockers in the luggage room to the right of the front desk</li></ul>", expandable: true, open: true },
+            { t: "Wash before entering", d: "Please rinse your body at the showers before getting into the bath." },
+            { t: "Leave towels by the bath", d: "Please keep towels out of the water." },
+            { t: "Bathe quietly", d: "Please do not swim, dive or splash, so everyone can relax." },
+            { t: "Enter slowly — the water is very hot", d: "Pour some water over yourself first, then get in slowly. If you feel unwell, please get out and rest." },
+            { t: "Rehydrate: drinks & ice cream", s: "Take your time and rehydrate after bathing. Drinks and vanilla soft-serve are available. For soft-serve, please pay at the 1st-floor front desk first and receive an exchange ticket. Tap for the price list.", expandable: true, menu: true },
+            { t: "Rest lounge on the 2nd floor", d: "The large lounge (Ōhiroma) is open 9:00–20:00." },
+            { t: "Bathing ends at {bathUntil}", d: "Please leave the bath by <strong class='guide-time-emphasis'>{bathUntil}</strong>. We close at {closing}; the last 15 minutes are for changing. Last admission is {lastAdmission}.", highlight: true }
           ],
-          hoursLabel: "CLOSING TIME",
-          hoursTime: function () { return "Open until " + CONFIG.closingTime; },
-          hoursNote: function () { return "Last admission: " + CONFIG.lastAdmission + ". Please leave the bath by " + CONFIG.bathUntil + "; the last 15 minutes are for changing."; },
+          guideMenuDrinkTitle: "DRINKS", guideMenuIceCreamTitle: "ICE CREAM",
+          guideMenuNote: "Soft-serve: take your exchange ticket to the 2nd floor and wait there. A staff member will come up from the 1st floor; please give them the ticket.",
+          guideMenuDrinks: [["Coffee milk", 160], ["Strawberry milk", 160], ["Fruit milk", 160], ["Pocari Sweat (sports drink)", 160], ["Non-alcoholic drink", 380], ["Drinking yogurt", 280], ["Oi Ocha green tea", 160], ["Barley tea", 170], ["Cider (lemon soda)", 350], ["Tsumagoi natural mineral water", 150], ["Sparkling water", 110], ["Matcha", 250]],
+          guideMenuIceCream: ["Vanilla soft-serve (Yuagari Soft)", 500],
           finish: "Finish"
         },
         zh: {
@@ -570,10 +673,14 @@
           next: "下一步 ›", back: "返回", subtotal: "小计：",
           perPerson: " / 人", perPiece: " / 条",
           peopleUnit: "人", ticketUnit: "张", pieceUnit: "条",
-          ticketTitle: "您已经买好票了吗？",
-          ticketSub: "如果已经购票，可以直接查看入浴须知。",
-          ticketYes: "已经买好了", ticketYesSub: "直接查看入浴须知",
-          ticketNo: "还没有买", ticketNoSub: "选择人数",
+          menuTitle: "请选择",
+          menuSub: "请选择您需要的服务。",
+          menuTickets: "购票", menuTicketsSub: "选择人数并购票",
+          menuGuide: "导览", menuGuideSub: "查看入浴须知和馆内说明",
+          menuYukata: "浴衣", menuYukataSub: "准备中，敬请期待",
+          yukataTitle: "浴衣租借",
+          yukataSub: "关于浴衣租借的说明。",
+          yukataPlaceholder: "浴衣租借的详细内容将添加在这里。",
           guestsTitle: "一共几位？",
           guestsSub: "请选择成人和儿童的人数。",
                               adult: "成人", adultDesc: "中学生及以上",
@@ -594,27 +701,30 @@
           reviewSub: "请确认您的选择。",
           reviewNote: "请把下一页出示给店员，并在收银台付款。",
           total: "合计",
-          showStaff: "给店员看",
+          continueLabel: "继续 ›",
           staffHint: "请把手机朝向工作人员，<br>出示这个画面。",
           itemAdult: "入浴费 — 成人", itemChild: "入浴费 — 儿童",
           itemPassAdult: "三汤巡游手形 — 成人", itemPassChild: "三汤巡游手形 — 儿童", itemFace: "面巾", itemBath: "浴巾",
           qtySuffix: function (n) { return "× " + n + " "; },
-          guideTitle: "入浴前须知",
-          guideSub: "点一下任意一条，可以看详细说明。",
+          guideTitle: "入浴导览",
+          guideSectionBefore: "入浴前", guideSectionDuring: "入浴时", guideSectionAfter: "入浴后",
+          guideHouseRulesTitle: "馆内规则", guideNoSmoking: "全馆禁烟", guideNoPhotos: "请勿拍照", guideTattoosWelcome: "纹身可以入浴",
+          guideBackToMenu: "返回菜单",
           guide: [
-            { t: "<span style='color:#2f6fd0;font-weight:800'>蓝色门帘</span>男汤 · <span style='color:#d23b3b;font-weight:800'>红色门帘</span>女汤", d: "两个入口相邻，请确认门帘颜色后再进入，不要走错。" },
-            { t: "衣物与贵重物品", d: "衣服请放在脱衣室的架子上；手机、钱包等贵重物品请放入带钥匙的储物柜，并保管好钥匙。" },
-            { t: "大件行李可寄存", d: "大件行李可放入前台右侧行李室的100日元投币储物柜。" },
-            { t: "先洗净身体再入浴", d: "请先在淋浴区把身体冲洗干净，再进入浴池，这是日本温泉的礼仪。" },
-            { t: "毛巾不要放进浴池", d: "毛巾（包括租用的）请放在池边，不要带入水中。" },
-            { t: "请勿游泳戏水", d: "请勿游泳、跳水或拍打戏水，以免打扰其他客人。" },
-            { t: "泉温高，慢慢入池", d: "草津的泉水温度较高，请先往身上浇些热水适应，再慢慢入池；泡汤前后请注意补充水分。" },
-            { t: "全馆禁烟", d: "馆内所有区域禁止吸烟，敬请配合。" },
-            { t: "二楼有休息室", d: "泡完汤后，可以到二楼的大广间休息室休息。使用时间 9:00–20:00。" }
+            { t: "找对入口", d: "<span style='color:#2f6fd0;font-weight:800'>蓝色门帘</span>是男汤，<span style='color:#d23b3b;font-weight:800'>红色门帘</span>是女汤。两个入口相邻，请确认后再进入。" },
+            { t: "放好东西", s: "衣物、贵重物品和大件行李分别存放。", d: "<ul class='guide-storage-list'><li><strong>衣物：</strong>放在脱衣室的架子上</li><li><strong>贵重物品：</strong>放入带钥匙的储物柜，并保管好钥匙</li><li><strong>大件行李：</strong>放入前台右侧行李室的100日元投币储物柜</li></ul>", expandable: true, open: true },
+            { t: "先洗净身体", d: "入池前，请先在淋浴区把身体冲洗干净。" },
+            { t: "毛巾放在池边", d: "毛巾不要带入水中。" },
+            { t: "安静泡汤", d: "请勿游泳、跳水或拍打戏水，以免打扰其他客人。" },
+            { t: "水很烫，慢慢入池", d: "先往身上浇些热水适应，再慢慢入池；不舒服就先出来休息。" },
+            { t: "补充水分：饮料与冰激凌", s: "泡完先喝水休息。店内有饮料和香草冰激凌；冰激凌请先在1楼前台付款，领取交换券。点开看价格表。", expandable: true, menu: true },
+            { t: "二楼大广间休息室", d: "开放时间为 9:00–20:00。" },
+            { t: "温泉 {bathUntil} 结束", d: "请在 <strong class='guide-time-emphasis'>{bathUntil}</strong> 前出浴。{closing} 闭馆，最后15分钟用来换衣服。最后入场时间为 {lastAdmission}。", highlight: true }
           ],
-          hoursLabel: "闭馆时间",
-          hoursTime: function () { return "营业至 " + CONFIG.closingTime; },
-          hoursNote: function () { return "最后入场：" + CONFIG.lastAdmission + "。请在 " + CONFIG.bathUntil + " 前出浴，最后15分钟用来换衣服。"; },
+          guideMenuDrinkTitle: "饮料", guideMenuIceCreamTitle: "冰激凌",
+          guideMenuNote: "冰激凌领取：拿交换券到2楼等候，工作人员会从1楼上来；请把交换券交给工作人员。",
+          guideMenuDrinks: [["咖啡牛奶", 160], ["草莓牛奶", 160], ["水果牛奶", 160], ["宝矿力（运动饮料）", 160], ["无酒精饮料", 380], ["饮用酸奶", 280], ["绿茶（お～いお茶）", 160], ["大麦茶", 170], ["汽水（サイダー）", 350], ["嬬恋天然水", 150], ["苏打水（碳酸水）", 110], ["抹茶", 250]],
+          guideMenuIceCream: ["香草冰激凌（湯上りソフト）", 500],
           finish: "完成"
         },
         tw: {
@@ -622,10 +732,14 @@
           next: "下一步 ›", back: "返回", subtotal: "小計：",
           perPerson: " / 人", perPiece: " / 條",
           peopleUnit: "人", ticketUnit: "張", pieceUnit: "條",
-          ticketTitle: "您已經買好票了嗎？",
-          ticketSub: "如果已經購票，可以直接查看入浴須知。",
-          ticketYes: "已經買好了", ticketYesSub: "直接查看入浴須知",
-          ticketNo: "還沒有買", ticketNoSub: "選擇人數",
+          menuTitle: "請選擇",
+          menuSub: "請選擇您需要的服務。",
+          menuTickets: "購票", menuTicketsSub: "選擇人數並購票",
+          menuGuide: "導覽", menuGuideSub: "查看入浴須知和館內說明",
+          menuYukata: "浴衣", menuYukataSub: "準備中，敬請期待",
+          yukataTitle: "浴衣租借",
+          yukataSub: "關於浴衣租借的說明。",
+          yukataPlaceholder: "浴衣租借的詳細內容將添加在這裡。",
           guestsTitle: "一共幾位？",
           guestsSub: "請選擇成人和兒童的人數。",
           adult: "成人", adultDesc: "中學生及以上",
@@ -646,27 +760,30 @@
           reviewSub: "請確認您的選擇。",
           reviewNote: "請把下一頁出示給店員，並到櫃檯付款。",
           total: "合計",
-          showStaff: "給店員看",
+          continueLabel: "繼續 ›",
           staffHint: "請把手機朝向工作人員，<br>出示這個畫面。",
           itemAdult: "入浴費 — 成人", itemChild: "入浴費 — 兒童",
           itemPassAdult: "三湯巡遊手形 — 成人", itemPassChild: "三湯巡遊手形 — 兒童", itemFace: "面巾", itemBath: "浴巾",
           qtySuffix: function (n) { return "× " + n + " "; },
-          guideTitle: "入浴前須知",
-          guideSub: "點一下任意一條，可以看詳細說明。",
+          guideTitle: "入浴導覽",
+          guideSectionBefore: "入浴前", guideSectionDuring: "入浴時", guideSectionAfter: "入浴後",
+          guideHouseRulesTitle: "館內規則", guideNoSmoking: "全館禁煙", guideNoPhotos: "請勿拍照", guideTattoosWelcome: "紋身可以入浴",
+          guideBackToMenu: "返回選單",
           guide: [
-            { t: "<span style='color:#2f6fd0;font-weight:800'>藍色門簾</span>男湯 · <span style='color:#d23b3b;font-weight:800'>紅色門簾</span>女湯", d: "兩個入口相鄰，請確認門簾顏色後再進入，不要走錯。" },
-            { t: "衣物與貴重物品", d: "衣服請放在脫衣室的架子上；手機、錢包等貴重物品請放入帶鑰匙的儲物櫃，並保管好鑰匙。" },
-            { t: "大件行李可寄放", d: "大件行李可放入櫃檯右側行李室的100日圓投幣儲物櫃。" },
-            { t: "先洗淨身體再入浴", d: "請先在淋浴區把身體沖洗乾淨，再進入浴池，這是日本溫泉的禮儀。" },
-            { t: "毛巾不要放進浴池", d: "毛巾（包括租用的）請放在池邊，不要帶入水中。" },
-            { t: "請勿游泳戲水", d: "請勿游泳、跳水或拍打戲水，以免打擾其他客人。" },
-            { t: "泉溫高，慢慢入池", d: "草津的泉水溫度較高，請先往身上澆些熱水適應，再慢慢入池；泡湯前後請注意補充水分。" },
-            { t: "全館禁煙", d: "館內所有區域禁止吸煙，敬請配合。" },
-            { t: "二樓有休息室", d: "泡完湯後，可以到二樓的大廣間休息室休息。使用時間 9:00–20:00。" }
+            { t: "找對入口", d: "<span style='color:#2f6fd0;font-weight:800'>藍色門簾</span>是男湯，<span style='color:#d23b3b;font-weight:800'>紅色門簾</span>是女湯。兩個入口相鄰，請確認後再進入。" },
+            { t: "放好東西", s: "衣物、貴重物品和大件行李分別存放。", d: "<ul class='guide-storage-list'><li><strong>衣物：</strong>放在脫衣室的架子上</li><li><strong>貴重物品：</strong>放入帶鑰匙的儲物櫃，並保管好鑰匙</li><li><strong>大件行李：</strong>放入櫃檯右側行李室的100日圓投幣儲物櫃</li></ul>", expandable: true, open: true },
+            { t: "先洗淨身體", d: "入池前，請先在淋浴區把身體沖洗乾淨。" },
+            { t: "毛巾放在池邊", d: "毛巾不要帶入水中。" },
+            { t: "安靜泡湯", d: "請勿游泳、跳水或拍打戲水，以免打擾其他客人。" },
+            { t: "水很燙，慢慢入池", d: "先往身上澆些熱水適應，再慢慢入池；不舒服就先出來休息。" },
+            { t: "補充水分：飲料與冰淇淋", s: "泡完先喝水休息。店內有飲料和香草冰淇淋；冰淇淋請先在1樓櫃檯付款，領取交換券。點開看價格表。", expandable: true, menu: true },
+            { t: "二樓大廣間休息室", d: "開放時間為 9:00–20:00。" },
+            { t: "溫泉 {bathUntil} 結束", d: "請在 <strong class='guide-time-emphasis'>{bathUntil}</strong> 前出浴。{closing} 閉館，最後15分鐘用來換衣服。最後入場時間為 {lastAdmission}。", highlight: true }
           ],
-          hoursLabel: "閉館時間",
-          hoursTime: function () { return "營業至 " + CONFIG.closingTime; },
-          hoursNote: function () { return "最後入場：" + CONFIG.lastAdmission + "。請在 " + CONFIG.bathUntil + " 前出浴，最後15分鐘用來換衣服。"; },
+          guideMenuDrinkTitle: "飲料", guideMenuIceCreamTitle: "冰淇淋",
+          guideMenuNote: "冰淇淋領取：拿交換券到2樓等候，工作人員會從1樓上來；請把交換券交給工作人員。",
+          guideMenuDrinks: [["咖啡牛奶", 160], ["草莓牛奶", 160], ["水果牛奶", 160], ["寶礦力（運動飲料）", 160], ["無酒精飲料", 380], ["飲用優格", 280], ["綠茶（お～いお茶）", 160], ["大麥茶", 170], ["汽水（サイダー）", 350], ["嬬戀天然水", 150], ["蘇打水（碳酸水）", 110], ["抹茶", 250]],
+          guideMenuIceCream: ["香草冰淇淋（湯上りソフト）", 500],
           finish: "完成"
         },
         ko: {
@@ -674,10 +791,14 @@
           next: "다음 ›", back: "뒤로", subtotal: "소계:",
           perPerson: " / 1인", perPiece: " / 1장",
           peopleUnit: "명", ticketUnit: "장", pieceUnit: "장",
-          ticketTitle: "이미 표를 구매하셨나요?",
-          ticketSub: "이미 구매하셨다면 입욕 안내를 바로 보실 수 있습니다.",
-          ticketYes: "네, 구매했습니다", ticketYesSub: "입욕 안내 보기",
-          ticketNo: "아직 구매하지 않았습니다", ticketNoSub: "인원 선택",
+          menuTitle: "원하시는 항목을 선택해 주세요",
+          menuSub: "필요한 서비스를 선택해 주세요.",
+          menuTickets: "표 구매", menuTicketsSub: "인원을 선택하고 표 구매",
+          menuGuide: "입욕 안내", menuGuideSub: "입욕 예절과 시설 안내 보기",
+          menuYukata: "유카타", menuYukataSub: "준비 중입니다",
+          yukataTitle: "유카타 대여",
+          yukataSub: "유카타 대여에 대한 안내입니다.",
+          yukataPlaceholder: "유카타 대여의 자세한 내용은 여기에 추가될 예정입니다.",
           guestsTitle: "몇 분이세요?",
           guestsSub: "성인과 어린이 인원을 선택해 주세요.",
           adult: "성인", adultDesc: "중학생 이상",
@@ -698,27 +819,30 @@
           reviewSub: "선택하신 내용을 확인해 주세요.",
           reviewNote: "다음 화면을 직원에게 보여 주시고, 계산대에서 결제해 주세요.",
           total: "합계",
-          showStaff: "직원에게 보여주기",
+          continueLabel: "계속하기 ›",
           staffHint: "이 화면이 직원을 향하게 하여<br>보여 주세요.",
           itemAdult: "입욕료 — 성인", itemChild: "입욕료 — 어린이",
           itemPassAdult: "산유 메구리 테가타 — 성인", itemPassChild: "산유 메구리 테가타 — 어린이", itemFace: "페이스 타월", itemBath: "바스타월",
           qtySuffix: function (n) { return "× " + n + " "; },
-          guideTitle: "입욕 전 안내",
-          guideSub: "항목을 누르면 자세한 내용이 나옵니다.",
+          guideTitle: "입욕 안내",
+          guideSectionBefore: "입욕 전", guideSectionDuring: "입욕 중", guideSectionAfter: "입욕 후",
+          guideHouseRulesTitle: "시설 규칙", guideNoSmoking: "전관 금연", guideNoPhotos: "사진 촬영 금지", guideTattoosWelcome: "문신 입욕 가능",
+          guideBackToMenu: "메뉴로 돌아가기",
           guide: [
-            { t: "<span style='color:#2f6fd0;font-weight:800'>파란색 커튼</span> 남성탕 · <span style='color:#d23b3b;font-weight:800'>빨간색 커튼</span> 여성탕", d: "입구가 나란히 있으니 커튼 색을 확인하고 들어가 주세요." },
-            { t: "옷과 귀중품 보관", d: "옷은 탈의실 선반에 두시고, 휴대폰·지갑 등 귀중품은 열쇠가 있는 로커에 넣고 열쇠를 잘 보관해 주세요." },
-            { t: "큰 짐 보관", d: "큰 짐은 프런트 오른쪽 짐 보관실의 100엔 동전 로커에 넣을 수 있습니다." },
-            { t: "입욕 전 몸 씻기", d: "샤워장에서 몸을 깨끗이 씻은 뒤 탕에 들어가 주세요. 일본 온천의 기본 예절입니다." },
-            { t: "수건은 물에 넣지 않기", d: "수건(대여한 것 포함)은 탕 옆에 두고 물에 넣지 마세요." },
-            { t: "수영·물장구 금지", d: "다른 손님을 위해 탕 안에서 수영하거나 물을 튀기지 마세요." },
-            { t: "물이 뜨거우니 천천히 입욕", d: "구사쓰 온천수는 매우 뜨겁습니다. 몸에 물을 끼얹어 적응한 뒤 천천히 들어가세요. 입욕 전후에는 수분을 보충해 주세요." },
-            { t: "전관 금연", d: "건물 내 모든 구역에서 흡연할 수 없습니다. 협조 부탁드립니다." },
-            { t: "2층 휴게실", d: "입욕 후에는 2층 대광간 휴게실에서 쉬실 수 있습니다. 이용 시간 9:00–20:00." }
+            { t: "입구 확인하기", d: "<span style='color:#2f6fd0;font-weight:800'>파란색 커튼</span>은 남성탕, <span style='color:#d23b3b;font-weight:800'>빨간색 커튼</span>은 여성탕입니다. 입구가 나란히 있으니 확인 후 들어가 주세요." },
+            { t: "짐 보관하기", s: "옷, 귀중품, 큰 짐은 각각 정해진 곳에 보관해 주세요.", d: "<ul class='guide-storage-list'><li><strong>옷:</strong> 탈의실 선반</li><li><strong>귀중품:</strong> 열쇠가 있는 로커에 넣고 열쇠를 잘 보관해 주세요</li><li><strong>큰 짐:</strong> 프런트 오른쪽 짐 보관실의 100엔 동전 로커</li></ul>", expandable: true, open: true },
+            { t: "몸을 씻고 입욕하기", d: "탕에 들어가기 전 샤워장에서 몸을 깨끗이 씻어 주세요." },
+            { t: "수건은 탕 옆에 두기", d: "수건을 물에 넣지 마세요." },
+            { t: "조용히 입욕하기", d: "다른 손님을 위해 수영, 다이빙, 물장구는 삼가 주세요." },
+            { t: "뜨거운 물에 천천히 들어가기", d: "몸에 물을 끼얹어 적응한 뒤 천천히 들어가세요. 몸이 불편하면 탕에서 나와 쉬어 주세요." },
+            { t: "수분 보충: 음료와 아이스크림", s: "입욕 후 물을 마시며 쉬어 주세요. 음료와 바닐라 소프트아이스크림을 판매합니다. 아이스크림은 먼저 1층 프런트에서 결제하고 교환권을 받아 주세요. 눌러서 가격표 보기.", expandable: true, menu: true },
+            { t: "2층 대광간 휴게실", d: "9:00–20:00까지 이용할 수 있습니다." },
+            { t: "입욕은 {bathUntil}에 종료", d: "<strong class='guide-time-emphasis'>{bathUntil}</strong>까지 탕에서 나와 주세요. {closing}에 폐관하며, 마지막 15분은 옷을 갈아입는 시간입니다. 마지막 입장은 {lastAdmission}입니다.", highlight: true }
           ],
-          hoursLabel: "폐관 시간",
-          hoursTime: function () { return CONFIG.closingTime + "까지 영업합니다"; },
-          hoursNote: function () { return "마지막 입장은 " + CONFIG.lastAdmission + "입니다. " + CONFIG.bathUntil + "까지 탕에서 나와 주세요. 마지막 15분은 옷을 갈아입는 시간입니다."; },
+          guideMenuDrinkTitle: "음료", guideMenuIceCreamTitle: "아이스크림",
+          guideMenuNote: "아이스크림 수령: 교환권을 가지고 2층에서 기다려 주세요. 직원이 1층에서 올라오니 교환권을 건네 주세요.",
+          guideMenuDrinks: [["커피우유", 160], ["딸기우유", 160], ["과일우유", 160], ["포카리스웨트（스포츠음료）", 160], ["무알코올 음료", 380], ["마시는 요구르트", 280], ["녹차（오이오차）", 160], ["보리차", 170], ["사이다", 350], ["쓰마고이 천연수", 150], ["탄산수", 110], ["말차", 250]],
+          guideMenuIceCream: ["바닐라 소프트아이스크림（유아가리 소프트）", 500],
           finish: "완료"
         }
       };
@@ -737,13 +861,13 @@
       var GUIDE_ICONS = [
         '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 9 L43 9"/><path d="M12 9 L12 37 L20 37 L20 9"/><path d="M28 9 L28 37 L36 37 L36 9"/><path d="M24 9 L24 30"/></svg>',
         '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="10" y="6" width="28" height="36" rx="3"/><circle cx="24" cy="22" r="4"/><path d="M24 26 L24 33"/></svg>',
-        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="24" rx="3"/><path d="M18 14 L18 10 C18 8 20 6 24 6 C28 6 30 8 30 10 L30 14"/><path d="M24 22 L24 30"/><circle cx="17" cy="42" r="1.6" fill="currentColor"/><circle cx="31" cy="42" r="1.6" fill="currentColor"/></svg>',
         '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 6 L14 16"/><path d="M8 20 C12 16 16 20 20 16 C24 20 28 16 32 20 C36 16 40 20 40 20"/><path d="M10 30 L14 42 M20 30 L22 42 M30 30 L30 42 M38 30 L34 42"/></svg>',
         '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="10" y="10" width="28" height="20" rx="3"/><path d="M6 40 C12 36 18 40 24 40 C30 40 36 36 42 40"/><path d="M17 17 L31 27 M31 17 L17 27" stroke-width="2.5"/></svg>',
         '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 28 L9 20 L21 12 L21 36 L9 28 Z"/><path d="M29 19 L39 29 M39 19 L29 29"/></svg>',
         '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 L30 6 L30 14 C34 17 36 21 36 26 A12 12 0 1 1 12 26 C12 21 14 17 18 14 Z"/><path d="M20 30 C22 28 24 30 26 28"/></svg>',
-        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32 L26 32 L26 40 L6 40 Z"/><path d="M30 32 L42 32 L42 40 L30 40 Z"/><path d="M34 24 C34 20 38 20 38 16 C38 12 34 12 34 8"/><circle cx="24" cy="24" r="21" stroke-width="0"/><path d="M10 38 L38 10" stroke-width="3.5"/></svg>',
-        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 L12 14 C12 11 14 9 17 9 L31 9 C34 9 36 11 36 14 L36 21"/><path d="M8 25 C8 22 10 21 12 21 L36 21 C38 21 40 22 40 25 L40 33 L8 33 Z"/><path d="M12 33 L12 39 M36 33 L36 39"/></svg>'
+        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C24 5 11 20 11 29 A13 13 0 0 0 37 29 C37 20 24 5 24 5 Z"/><path d="M18 31 C20 35 24 37 28 36"/></svg>',
+        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 L12 14 C12 11 14 9 17 9 L31 9 C34 9 36 11 36 14 L36 21"/><path d="M8 25 C8 22 10 21 12 21 L36 21 C38 21 40 22 40 25 L40 33 L8 33 Z"/><path d="M12 33 L12 39 M36 33 L36 39"/></svg>',
+        '<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M24 14 L24 24 L32 29"/></svg>'
       ];
 
       /* ---------------- state ---------------- */
@@ -780,7 +904,7 @@
       }
 
       /* ---------------- rendering ---------------- */
-      var screens = ["lang", "ticket", "guests", "pass", "towels", "review", "staff", "guide"];
+      var screens = ["lang", "menu", "guests", "pass", "towels", "review", "staff", "guide", "yukata"];
       function show(name) {
         screens.forEach(function (s) {
           document.getElementById("scr-" + s).classList.toggle("active", s === name);
@@ -842,30 +966,100 @@
         var html = "";
         orderLines().forEach(function (l) {
           var it = STAFF_ITEMS[l.key];
-          html += '<div class="staff-row"><div class="s-name">' + it.name +
-                  "<small>" + yen(l.unit) + " × " + l.qty + it.unit + "</small></div>" +
-                  '<div class="s-amt">' + yen(l.qty * l.unit) + "</div></div>";
+          html += '<div class="staff-row"><div class="s-main"><div class="s-name">' + it.name + '</div>' +
+                  '<div class="s-detail">単価 ' + yen(l.unit) + ' ／ 小計 ' + yen(l.qty * l.unit) + '</div></div>' +
+                  '<div class="s-qty">×' + l.qty + '<small>' + it.unit + '</small></div></div>';
         });
         document.getElementById("staff-receipt").innerHTML = html;
         document.getElementById("staff-total").textContent = yen(grandTotal());
       }
 
+      var guideObserver = null;
       function renderGuide() {
         var dict = t();
         var html = "";
         var chevron = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
-        dict.guide.forEach(function (item, i) {
-          html += '<li class="guide-item"><button type="button" class="guide-head">' +
-                  '<span class="guide-num">' + (i + 1) + '</span>' +
-                  '<span class="g-icon" aria-hidden="true">' + GUIDE_ICONS[i] + '</span>' +
-                  '<span class="guide-title">' + item.t + '</span>' +
-                  '<span class="guide-chevron" aria-hidden="true">' + chevron + '</span></button>' +
-                  '<div class="guide-detail"><div><p>' + item.d + '</p></div></div></li>';
+        var sections = [
+          { id: "guide-section-before", title: dict.guideSectionBefore, items: [0, 1] },
+          { id: "guide-section-during", title: dict.guideSectionDuring, items: [2, 3, 4, 5] },
+          { id: "guide-section-after", title: dict.guideSectionAfter, items: [6, 7, 8] }
+        ];
+        sections.forEach(function (section, sectionIndex) {
+          html += '<section class="guide-section" id="' + section.id + '"><div class="guide-section-head">' +
+                  '<span class="guide-section-index">' + (sectionIndex + 1) + '</span>' +
+                  '<h3>' + section.title + '</h3></div>';
+          if (sectionIndex === 0) {
+            html += '<div class="guide-rules"><p class="guide-rules-title">' + dict.guideHouseRulesTitle + '</p>' +
+                    '<div class="guide-rule-chips">' +
+                    '<span class="guide-rule-chip">' + dict.guideNoSmoking + '</span>' +
+                    '<span class="guide-rule-chip">' + dict.guideNoPhotos + '</span>' +
+                    '<span class="guide-rule-chip positive">✓ ' + dict.guideTattoosWelcome + '</span>' +
+                    '</div></div>';
+          }
+          html += '<ol class="guide-list">';
+          section.items.forEach(function (itemIndex, indexInSection) {
+            var item = dict.guide[itemIndex];
+            var fillTimes = function (text) {
+              return text.replace("{bathUntil}", CONFIG.bathUntil)
+                         .replace("{closing}", CONFIG.closingTime)
+                         .replace("{lastAdmission}", CONFIG.lastAdmission);
+            };
+            var summary = fillTimes(item.s || item.d);
+            var copy = '<span class="guide-copy"><span class="guide-title">' + fillTimes(item.t) + '</span>' +
+                       '<span class="guide-summary">' + summary + '</span></span>';
+            var headStart = '<span class="guide-num">' + (indexInSection + 1) + '</span>' +
+                            '<span class="g-icon" aria-hidden="true">' + GUIDE_ICONS[itemIndex] + '</span>' + copy;
+            if (item.expandable) {
+              var detail = item.d || "";
+              if (item.menu) {
+                var priceRow = function (row) {
+                  return '<div class="guide-price-row"><span class="p-name">' + row[0] + '</span>' +
+                         '<span class="p-price">¥' + row[1].toLocaleString("ja-JP") + '</span></div>';
+                };
+                detail = '<div class="guide-menu"><h4>' + dict.guideMenuDrinkTitle + '</h4>' +
+                         dict.guideMenuDrinks.map(priceRow).join("") +
+                         '<h4>' + dict.guideMenuIceCreamTitle + '</h4>' + priceRow(dict.guideMenuIceCream) +
+                         '<p class="guide-menu-note">' + dict.guideMenuNote + '</p></div>';
+              }
+              html += '<li class="guide-item' + (item.open ? ' open' : '') + '"><button type="button" class="guide-head">' + headStart +
+                      '<span class="guide-chevron" aria-hidden="true">' + chevron + '</span></button>' +
+                      '<div class="guide-detail"><div>' + detail + '</div></div></li>';
+            } else {
+              html += '<li class="guide-item' + (item.highlight ? ' guide-item-highlight' : '') + '"><div class="guide-head guide-head-static">' + headStart + '</div></li>';
+            }
+          });
+          html += '</ol></section>';
         });
         document.getElementById("guide-list").innerHTML = html;
-        document.getElementById("hours-time").textContent = dict.hoursTime();
-        document.getElementById("hours-note").textContent = dict.hoursNote();
+        document.querySelectorAll("[data-guide-target]").forEach(function (btn, i) {
+          btn.classList.toggle("active", i === 0);
+        });
+        if (guideObserver) guideObserver.disconnect();
+        if ("IntersectionObserver" in window) {
+          guideObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              document.querySelectorAll("[data-guide-target]").forEach(function (btn) {
+                btn.classList.toggle("active", btn.getAttribute("data-guide-target") === entry.target.id);
+              });
+            });
+          }, { rootMargin: "-25% 0px -65% 0px", threshold: 0 });
+          sections.forEach(function (section) {
+            var el = document.getElementById(section.id);
+            if (el) guideObserver.observe(el);
+          });
+        }
       }
+
+      document.querySelectorAll("[data-guide-target]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-guide-target]").forEach(function (other) {
+            other.classList.toggle("active", other === btn);
+          });
+          var target = document.getElementById(btn.getAttribute("data-guide-target"));
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
 
       document.getElementById("guide-list").addEventListener("click", function (ev) {
         var head = ev.target.closest(".guide-head");
@@ -885,17 +1079,21 @@
         btn.addEventListener("click", function () {
           state.lang = btn.getAttribute("data-lang");
           syncAll();
-          show("ticket");
+          show("menu");
         });
       });
 
-      document.getElementById("btn-ticket-yes").addEventListener("click", function () {
+      document.getElementById("btn-menu-tickets").addEventListener("click", function () {
+        show("guests");
+      });
+
+      document.getElementById("btn-menu-guide").addEventListener("click", function () {
         renderGuide();
         show("guide");
       });
 
-      document.getElementById("btn-ticket-no").addEventListener("click", function () {
-        show("guests");
+      document.getElementById("btn-menu-yukata").addEventListener("click", function () {
+        show("yukata");
       });
 
       document.querySelectorAll("[data-step-btn]").forEach(function (btn) {
