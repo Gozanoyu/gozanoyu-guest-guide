@@ -656,18 +656,6 @@
           </div>
         </div>
 
-        <div class="item-card">
-          <div class="item-top">
-            <div class="item-name"><span data-i18n="bathTowel"></span><span class="item-desc" data-i18n="towelBuyNote"></span></div>
-            <div class="item-price"><strong data-price="bathTowel"></strong><span data-i18n="perPiece"></span></div>
-          </div>
-          <div class="stepper">
-            <button class="step-btn" data-step-btn="bathTowels:-1" aria-label="minus">−</button>
-            <div class="step-count"><span id="cnt-bathTowels">0</span> <small data-i18n="pieceUnit"></small></div>
-            <button class="step-btn" data-step-btn="bathTowels:1" aria-label="plus">＋</button>
-          </div>
-        </div>
-
         <div class="nav">
           <button class="btn-primary" id="btn-towels-next" data-i18n="reviewBtn"></button>
           <button class="btn-back" data-back="pass">‹ <span data-i18n="back"></span></button>
@@ -772,7 +760,7 @@
          ----------------------------------------------------------------
          ・入浴料：大人 ¥900 / 小人 ¥450（実際の価格、2026-11-27 確認）
          ・三湯巡り手形：大人 ¥2,100 / 小人 ¥1,050（実際の価格、2026-11-27 確認）
-         ・フェイスタオル ¥200 / バスタオル ¥1,700 は店舗の実際の販売価格
+         ・フェイスタオル ¥200 は店舗の実際の販売価格（バスタオルは販売終了）
          ・closingTime 21:00 / lastAdmission 20:30 / bathUntil 20:45 は実際の時刻（2026-11-28 確認）
          ・三湯巡り手形を買った人は入浴料不要（手形が入浴料を含む）
          ================================================================ */
@@ -782,8 +770,7 @@
           child:      450,  // 小人 入浴料
           passAdult: 2100,  // 三湯巡り手形（大人）
           passChild: 1050,  // 三湯巡り手形（小人）
-          faceTowel:  200,  // フェイスタオル（実際の価格）
-          bathTowel: 1700   // バスタオル（実際の価格）
+          faceTowel:  200   // フェイスタオル（実際の価格）
         },
         closingTime:   "21:00",  // 閉館時刻（実際の時刻、2026-11-28 確認）
         lastAdmission: "20:30",  // 最終受付（実際の時刻）
@@ -824,7 +811,7 @@
           towelTitle: "Towels",
           towelSub: "Please bring your own towel, or buy one here to keep.",
           towelBuyNote: "Yours to keep",
-          faceTowel: "Face towel", bathTowel: "Bath towel",
+          faceTowel: "Face towel",
           reviewBtn: "Review order ›",
           reviewTitle: "Your order",
           reviewSub: "Please check your order below.",
@@ -833,7 +820,7 @@
           continueLabel: "Continue ›",
           staffHint: "Please hold your phone facing our staff<br>and show them this screen.",
           itemAdult: "Admission — Adult", itemChild: "Admission — Child",
-          itemPassAdult: "Three-Bath Pass — Adult", itemPassChild: "Three-Bath Pass — Child", itemFace: "Face towel", itemBath: "Bath towel",
+          itemPassAdult: "Three-Bath Pass — Adult", itemPassChild: "Three-Bath Pass — Child", itemFace: "Face towel",
           qtySuffix: function (n) { return "× " + n; },
           guideTitle: "Bathing guide",
           guideSectionBefore: "Before bathing", guideSectionDuring: "While bathing", guideSectionAfter: "After bathing",
@@ -888,7 +875,7 @@
           towelTitle: "毛巾",
           towelSub: "毛巾请自带，也可在此购买，买后可带走。",
           towelBuyNote: "购买后可带走",
-          faceTowel: "面巾", bathTowel: "浴巾",
+          faceTowel: "面巾",
           reviewBtn: "确认订单 ›",
           reviewTitle: "您的订单",
           reviewSub: "请确认您的选择。",
@@ -897,7 +884,7 @@
           continueLabel: "继续 ›",
           staffHint: "请把手机朝向工作人员，<br>出示这个画面。",
           itemAdult: "入浴费 — 成人", itemChild: "入浴费 — 儿童",
-          itemPassAdult: "三汤巡礼手形 — 成人", itemPassChild: "三汤巡礼手形 — 儿童", itemFace: "面巾", itemBath: "浴巾",
+          itemPassAdult: "三汤巡礼手形 — 成人", itemPassChild: "三汤巡礼手形 — 儿童", itemFace: "面巾",
           qtySuffix: function (n) { return "× " + n + " "; },
           guideTitle: "入浴导览",
           guideSectionBefore: "入浴前", guideSectionDuring: "入浴时", guideSectionAfter: "入浴后",
@@ -952,7 +939,7 @@
           towelTitle: "毛巾",
           towelSub: "毛巾請自帶，也可在此購買，買後可帶走。",
           towelBuyNote: "購買後可帶走",
-          faceTowel: "面巾", bathTowel: "浴巾",
+          faceTowel: "面巾",
           reviewBtn: "確認訂單 ›",
           reviewTitle: "您的訂單",
           reviewSub: "請確認您的選擇。",
@@ -961,7 +948,7 @@
           continueLabel: "繼續 ›",
           staffHint: "請把手機朝向工作人員，<br>出示這個畫面。",
           itemAdult: "入浴費 — 成人", itemChild: "入浴費 — 兒童",
-          itemPassAdult: "三湯巡禮手形 — 成人", itemPassChild: "三湯巡禮手形 — 兒童", itemFace: "面巾", itemBath: "浴巾",
+          itemPassAdult: "三湯巡禮手形 — 成人", itemPassChild: "三湯巡禮手形 — 兒童", itemFace: "面巾",
           qtySuffix: function (n) { return "× " + n + " "; },
           guideTitle: "入浴導覽",
           guideSectionBefore: "入浴前", guideSectionDuring: "入浴時", guideSectionAfter: "入浴後",
@@ -1016,7 +1003,7 @@
           towelTitle: "타월",
           towelSub: "타월은 직접 가져오시거나 이곳에서 구매해 주세요. 구매하신 타월은 가져가실 수 있습니다.",
           towelBuyNote: "구매 후 가져가실 수 있습니다",
-          faceTowel: "페이스 타월", bathTowel: "바스타월",
+          faceTowel: "페이스 타월",
           reviewBtn: "주문 확인 ›",
           reviewTitle: "주문 내용",
           reviewSub: "선택하신 내용을 확인해 주세요.",
@@ -1025,7 +1012,7 @@
           continueLabel: "계속하기 ›",
           staffHint: "이 화면이 직원을 향하게 하여<br>보여 주세요.",
           itemAdult: "입욕료 — 성인", itemChild: "입욕료 — 어린이",
-          itemPassAdult: "산유 메구리 테가타 — 성인", itemPassChild: "산유 메구리 테가타 — 어린이", itemFace: "페이스 타월", itemBath: "바스타월",
+          itemPassAdult: "산유 메구리 테가타 — 성인", itemPassChild: "산유 메구리 테가타 — 어린이", itemFace: "페이스 타월",
           qtySuffix: function (n) { return "× " + n + " "; },
           guideTitle: "입욕 안내",
           guideSectionBefore: "입욕 전", guideSectionDuring: "입욕 중", guideSectionAfter: "입욕 후",
@@ -1057,7 +1044,6 @@
         passAdult: { name: "三湯巡り手形（大人）", unit: "枚" },
         passChild: { name: "三湯巡り手形（小人）", unit: "枚" },
         faceTowel: { name: "フェイスタオル", unit: "枚" },
-        bathTowel: { name: "バスタオル",     unit: "枚" }
       };
 
       /* Guide icons (simple inline SVG, decorative) */
@@ -1080,12 +1066,12 @@
           lang: "en",
           adults: 2, children: 0,
           passWanted: null, passAdults: 0, passChildren: 0,
-          faceTowels: 0, bathTowels: 0
+          faceTowels: 0
         };
       }
       state = freshState();
 
-      var LIMITS = { adults: [0, 20], children: [0, 20], faceTowels: [0, 20], bathTowels: [0, 20] };
+      var LIMITS = { adults: [0, 20], children: [0, 20], faceTowels: [0, 20] };
       function totalGuests() { return state.adults + state.children; }
       function yen(n) { return "¥" + n.toLocaleString("ja-JP"); }
       function t() { return STR[state.lang]; }
@@ -1099,7 +1085,6 @@
         if (state.passWanted && state.passAdults > 0) lines.push({ key: "passAdult", qty: state.passAdults, unit: P.passAdult });
         if (state.passWanted && state.passChildren > 0) lines.push({ key: "passChild", qty: state.passChildren, unit: P.passChild });
         if (state.faceTowels > 0) lines.push({ key: "faceTowel", qty: state.faceTowels, unit: P.faceTowel });
-        if (state.bathTowels > 0) lines.push({ key: "bathTowel", qty: state.bathTowels, unit: P.bathTowel });
         return lines;
       }
       function grandTotal() {
@@ -1130,7 +1115,7 @@
       }
 
       function syncCounts() {
-        ["adults", "children", "passAdults", "passChildren", "faceTowels", "bathTowels"].forEach(function (k) {
+        ["adults", "children", "passAdults", "passChildren", "faceTowels"].forEach(function (k) {
           var el = document.getElementById("cnt-" + k);
           if (el) el.textContent = state[k];
         });
@@ -1153,10 +1138,10 @@
 
       function renderReview() {
         var dict = t();
-        var names = { adult: dict.itemAdult, child: dict.itemChild, passAdult: dict.itemPassAdult, passChild: dict.itemPassChild, faceTowel: dict.itemFace, bathTowel: dict.itemBath };
+        var names = { adult: dict.itemAdult, child: dict.itemChild, passAdult: dict.itemPassAdult, passChild: dict.itemPassChild, faceTowel: dict.itemFace };
         var html = "";
         orderLines().forEach(function (l) {
-          var unitWord = (l.key === "faceTowel" || l.key === "bathTowel") ? dict.perPiece : dict.perPerson;
+          var unitWord = l.key === "faceTowel" ? dict.perPiece : dict.perPerson;
           html += '<div class="receipt-row"><div class="r-name">' + names[l.key] +
                   "<small>" + yen(l.unit) + unitWord + " " + dict.qtySuffix(l.qty).trim() + "</small></div>" +
                   '<div class="r-amt">' + yen(l.qty * l.unit) + "</div></div>";
